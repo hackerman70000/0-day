@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -40,6 +40,22 @@ export default function QuestionCard({ item, onSwipeLeft, onSwipeRight, isLearne
     }
   }
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.code === 'Space' && !e.repeat) {
+        const target = e.target as HTMLElement
+        if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') return
+        e.preventDefault()
+        if (item.aiAnswer || item.answer) {
+          setFlipped(f => !f)
+        }
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [item.aiAnswer, item.answer])
+
   const {
     x,
     rotate,
@@ -49,10 +65,6 @@ export default function QuestionCard({ item, onSwipeLeft, onSwipeRight, isLearne
     rightOverlayOpacity,
     handleDragEnd
   } = useSwipeCard(onSwipeLeft, onSwipeRight)
-
-  const instructorNames = item.instructors
-    .map(i => i.lastName)
-    .join(', ')
 
   const hasAnswer = item.aiAnswer || item.answer
 
@@ -74,6 +86,29 @@ export default function QuestionCard({ item, onSwipeLeft, onSwipeRight, isLearne
           className="w-full h-full card-apple p-4 flex flex-col relative overflow-hidden"
           onClick={handleCardClick}
         >
+          <div className="flex items-center justify-between mb-2">
+            <button
+              onClick={copyQuestion}
+              className="p-1.5 rounded-lg hover:bg-[var(--control-bg)] transition-colors"
+              aria-label="Kopiuj pytanie"
+            >
+              {copied ? (
+                <svg className="w-4 h-4 text-[var(--success)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              ) : (
+                <svg className="w-4 h-4 text-[var(--foreground-tertiary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              )}
+            </button>
+            {isLearned && (
+              <span className="bg-[var(--success)] text-white text-caption font-medium px-2 py-0.5 rounded-full">
+                Nauczone
+              </span>
+            )}
+          </div>
+
           <AnimatePresence mode="wait">
             {!flipped ? (
               <motion.div
@@ -82,33 +117,8 @@ export default function QuestionCard({ item, onSwipeLeft, onSwipeRight, isLearne
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.08 }}
-                className="flex-1 flex flex-col"
+                className="flex-1 flex flex-col min-h-0"
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={copyQuestion}
-                      className="p-1.5 rounded-lg hover:bg-[var(--control-bg)] transition-colors"
-                      aria-label="Kopiuj pytanie"
-                    >
-                      {copied ? (
-                        <svg className="w-4 h-4 text-[var(--success)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
-                      ) : (
-                        <svg className="w-4 h-4 text-[var(--foreground-tertiary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                        </svg>
-                      )}
-                    </button>
-                  </div>
-                  {isLearned && (
-                    <span className="bg-[var(--success)] text-white text-caption font-medium px-2 py-0.5 rounded-full">
-                      Nauczone
-                    </span>
-                  )}
-                </div>
-
                 <div className="flex-1 flex items-center justify-center">
                   <p className="text-headline text-[var(--foreground)] font-medium leading-relaxed text-center px-4">
                     {item.question}
@@ -130,7 +140,7 @@ export default function QuestionCard({ item, onSwipeLeft, onSwipeRight, isLearne
                   )}
                   {hasAnswer && (
                     <p className="text-caption text-[var(--foreground-tertiary)]">
-                      Dotknij, aby zobaczyć odpowiedź
+                      Dotknij lub spacja, aby zobaczyć odpowiedź
                     </p>
                   )}
                 </div>
@@ -144,39 +154,15 @@ export default function QuestionCard({ item, onSwipeLeft, onSwipeRight, isLearne
                 transition={{ duration: 0.08 }}
                 className="flex-1 flex flex-col min-h-0"
               >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    {instructorNames && (
-                      <span className="text-caption text-[var(--foreground-secondary)]">
-                        {instructorNames}
-                      </span>
-                    )}
-                    <span className="bg-[var(--accent)]/10 text-[var(--accent)] text-caption px-2 py-0.5 rounded-full">
-                      {item.category.name}
+                <div className="flex items-center gap-2 flex-wrap mb-2">
+                  {item.instructors.length > 0 && (
+                    <span className="text-caption text-[var(--foreground-secondary)]">
+                      {item.instructors.map(i => i.lastName).join(', ')}
                     </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={copyQuestion}
-                      className="p-1.5 rounded-lg hover:bg-[var(--control-bg)] transition-colors"
-                      aria-label="Kopiuj pytanie"
-                    >
-                      {copied ? (
-                        <svg className="w-4 h-4 text-[var(--success)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
-                      ) : (
-                        <svg className="w-4 h-4 text-[var(--foreground-tertiary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                        </svg>
-                      )}
-                    </button>
-                    {isLearned && (
-                      <span className="bg-[var(--success)] text-white text-caption font-medium px-2 py-0.5 rounded-full">
-                        Nauczone
-                      </span>
-                    )}
-                  </div>
+                  )}
+                  <span className="bg-[var(--accent)]/10 text-[var(--accent)] text-caption px-2 py-0.5 rounded-full">
+                    {item.category.name}
+                  </span>
                 </div>
 
                 <div className="mb-3 pb-3 border-b border-[var(--separator)]">
@@ -208,7 +194,7 @@ export default function QuestionCard({ item, onSwipeLeft, onSwipeRight, isLearne
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
-                <span>Powtórz</span>
+                <span>Nie umiem</span>
               </button>
               <span className="text-caption text-[var(--foreground-tertiary)]">lub przesuń</span>
               <button

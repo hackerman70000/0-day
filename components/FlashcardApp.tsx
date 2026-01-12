@@ -7,8 +7,17 @@ import ProgressHeader from '@/components/ProgressHeader'
 import FilterPanel from '@/components/FilterPanel'
 import FilterChips from '@/components/FilterChips'
 import UndoToast from '@/components/UndoToast'
+import SearchInput from '@/components/SearchInput'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import type { Question, Instructor, Category, Tag, HistoryEntry } from '@/types'
+
+interface DifficultyRecord {
+  [questionId: string]: {
+    correct: number
+    incorrect: number
+    lastSeen: number
+  }
+}
 
 interface Props {
   initialQuestions: Question[]
@@ -17,11 +26,13 @@ interface Props {
   tags: Tag[]
 }
 
+type ViewMode = 'to-learn' | 'learned'
+
 interface SimplifiedSession {
   selectedInstructors: string[]
   selectedCategories: string[]
   selectedTags: string[]
-  showLearned: boolean
+  viewMode: ViewMode
   currentIndex: number
 }
 
@@ -29,7 +40,7 @@ const defaultSession: SimplifiedSession = {
   selectedInstructors: [],
   selectedCategories: [],
   selectedTags: [],
-  showLearned: false,
+  viewMode: 'to-learn',
   currentIndex: 0,
 }
 
@@ -42,17 +53,37 @@ function shuffleArray<T>(array: T[]): T[] {
   return arr
 }
 
+function getDifficultyScore(record: DifficultyRecord[string] | undefined): number {
+  if (!record) return 0.5
+  const total = record.correct + record.incorrect
+  if (total === 0) return 0.5
+  const errorRate = record.incorrect / total
+  const recency = Date.now() - record.lastSeen
+  const recencyBonus = Math.min(recency / (1000 * 60 * 60 * 24 * 7), 1) * 0.3
+  return errorRate + recencyBonus
+}
+
+function sortByDifficulty(questions: Question[], difficulty: DifficultyRecord): Question[] {
+  return [...questions].sort((a, b) => {
+    const scoreA = getDifficultyScore(difficulty[a.id])
+    const scoreB = getDifficultyScore(difficulty[b.id])
+    return scoreB - scoreA
+  })
+}
+
 export default function FlashcardApp({ initialQuestions, instructors, categories, tags }: Props) {
   const [session, setSession] = useLocalStorage<SimplifiedSession>('0day-session-v3', defaultSession)
   const [learnedIds, setLearnedIds] = useLocalStorage<string[]>('0day-learned', [])
+  const [difficulty, setDifficulty] = useLocalStorage<DifficultyRecord>('0day-difficulty', {})
 
   const [items, setItems] = useState<Question[]>([])
   const [key, setKey] = useState(0)
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const [showUndo, setShowUndo] = useState(false)
   const [undoMessage, setUndoMessage] = useState('')
+  const [searchQuery, setSearchQuery] = useState('')
 
-  const { selectedInstructors, selectedCategories, selectedTags, showLearned, currentIndex } = session
+  const { selectedInstructors, selectedCategories, selectedTags, viewMode, currentIndex } = session
 
   const learnedSetRef = useRef(new Set(learnedIds))
   learnedSetRef.current = new Set(learnedIds)
@@ -66,7 +97,7 @@ export default function FlashcardApp({ initialQuestions, instructors, categories
   const setSelectedInstructors = useCallback((ids: string[]) => updateSession({ selectedInstructors: ids }), [updateSession])
   const setSelectedCategories = useCallback((ids: string[]) => updateSession({ selectedCategories: ids }), [updateSession])
   const setSelectedTags = useCallback((ids: string[]) => updateSession({ selectedTags: ids }), [updateSession])
-  const setShowLearned = useCallback((show: boolean) => updateSession({ showLearned: show }), [updateSession])
+  const setViewMode = useCallback((mode: ViewMode) => updateSession({ viewMode: mode }), [updateSession])
   const setCurrentIndex = useCallback((index: number | ((prev: number) => number)) => {
     setSession((prev: SimplifiedSession) => ({
       ...prev,
@@ -82,9 +113,21 @@ export default function FlashcardApp({ initialQuestions, instructors, categories
     instructorIds: string[],
     categoryIds: string[],
     tagIds: string[],
-    includeLearned: boolean
+    mode: ViewMode,
+    search: string = ''
   ) => {
     let filtered = [...questions]
+
+    if (search.trim()) {
+      const searchLower = search.toLowerCase().trim()
+      filtered = filtered.filter(q =>
+        q.question.toLowerCase().includes(searchLower) ||
+        q.answer?.toLowerCase().includes(searchLower) ||
+        q.aiAnswer?.toLowerCase().includes(searchLower) ||
+        q.tags.some(t => t.name.toLowerCase().includes(searchLower)) ||
+        q.category.name.toLowerCase().includes(searchLower)
+      )
+    }
 
     if (instructorIds.length > 0) {
       filtered = filtered.filter(q =>
@@ -102,8 +145,10 @@ export default function FlashcardApp({ initialQuestions, instructors, categories
       )
     }
 
-    if (!includeLearned) {
+    if (mode === 'to-learn') {
       filtered = filtered.filter(q => !learnedSet.has(q.id))
+    } else {
+      filtered = filtered.filter(q => learnedSet.has(q.id))
     }
 
     return filtered
@@ -160,28 +205,67 @@ export default function FlashcardApp({ initialQuestions, instructors, categories
   }, [instructorOptions, tagOptions])
 
   const counts = useMemo(() => {
-    const baseFiltered = filterItems(initialQuestions, learnedSet, selectedInstructors, selectedCategories, selectedTags, true)
-    const learnedCount = baseFiltered.filter(q => learnedSet.has(q.id)).length
-    const toLearnCount = baseFiltered.filter(q => !learnedSet.has(q.id)).length
+    let filtered = [...initialQuestions]
+
+    if (searchQuery.trim()) {
+      const searchLower = searchQuery.toLowerCase().trim()
+      filtered = filtered.filter(q =>
+        q.question.toLowerCase().includes(searchLower) ||
+        q.answer?.toLowerCase().includes(searchLower) ||
+        q.aiAnswer?.toLowerCase().includes(searchLower) ||
+        q.tags.some(t => t.name.toLowerCase().includes(searchLower)) ||
+        q.category.name.toLowerCase().includes(searchLower)
+      )
+    }
+
+    if (selectedInstructors.length > 0) {
+      filtered = filtered.filter(q =>
+        q.instructors.some(i => selectedInstructors.includes(i.id))
+      )
+    }
+
+    if (selectedCategories.length > 0) {
+      filtered = filtered.filter(q => selectedCategories.includes(q.category.id))
+    }
+
+    if (selectedTags.length > 0) {
+      filtered = filtered.filter(q =>
+        q.tags.some(t => selectedTags.includes(t.id))
+      )
+    }
+
+    const learnedCount = filtered.filter(q => learnedSet.has(q.id)).length
+    const toLearnCount = filtered.filter(q => !learnedSet.has(q.id)).length
+
     return {
-      total: baseFiltered.length,
+      total: filtered.length,
       learned: learnedCount,
       toLearn: toLearnCount,
     }
-  }, [initialQuestions, learnedSet, selectedInstructors, selectedCategories, selectedTags, filterItems])
+  }, [initialQuestions, learnedSet, selectedInstructors, selectedCategories, selectedTags, searchQuery])
+
+  const prevFiltersRef = useRef<string>('')
 
   useEffect(() => {
     if (initialQuestions.length === 0) return
 
-    const filteredItems = filterItems(initialQuestions, learnedSet, selectedInstructors, selectedCategories, selectedTags, showLearned)
+    const filtersKey = JSON.stringify([selectedInstructors, selectedCategories, selectedTags, viewMode, searchQuery])
+    const filtersChanged = prevFiltersRef.current !== filtersKey
+    prevFiltersRef.current = filtersKey
 
-    setItems(filteredItems)
-    setSession(prev => ({
-      ...prev,
-      currentIndex: 0,
-    }))
-    setKey(k => k + 1)
-  }, [initialQuestions, selectedInstructors, selectedCategories, selectedTags, showLearned, learnedSet])
+    const filteredItems = filterItems(initialQuestions, learnedSet, selectedInstructors, selectedCategories, selectedTags, viewMode, searchQuery)
+    const sortedItems = sortByDifficulty(filteredItems, difficulty)
+
+    setItems(sortedItems)
+
+    if (filtersChanged) {
+      setSession(prev => ({
+        ...prev,
+        currentIndex: 0,
+      }))
+      setKey(k => k + 1)
+    }
+  }, [initialQuestions, selectedInstructors, selectedCategories, selectedTags, viewMode, learnedSet, searchQuery, difficulty])
 
   const removeCurrentItemAndAdvance = useCallback(() => {
     setItems(prevItems => {
@@ -218,18 +302,25 @@ export default function FlashcardApp({ initialQuestions, instructors, categories
       previousItems: [...items],
     }])
 
-    const wasAlreadyLearned = learnedSetRef.current.has(item.id)
+    setDifficulty(prev => ({
+      ...prev,
+      [item.id]: {
+        correct: (prev[item.id]?.correct || 0) + 1,
+        incorrect: prev[item.id]?.incorrect || 0,
+        lastSeen: Date.now(),
+      }
+    }))
 
-    if (!wasAlreadyLearned) {
+    if (viewMode === 'to-learn') {
       setLearnedIds([...learnedIds, item.id])
       setUndoMessage('Oznaczono jako nauczone')
       removeCurrentItemAndAdvance()
     } else {
-      setUndoMessage('Już nauczone')
+      setUndoMessage('Nadal pamiętam')
       advanceToNext()
     }
     setShowUndo(true)
-  }, [items, currentIndex, learnedIds, setLearnedIds, removeCurrentItemAndAdvance, advanceToNext])
+  }, [items, currentIndex, learnedIds, setLearnedIds, setDifficulty, viewMode, removeCurrentItemAndAdvance, advanceToNext])
 
   const markAsNotLearned = useCallback(() => {
     if (items.length === 0) return
@@ -243,17 +334,25 @@ export default function FlashcardApp({ initialQuestions, instructors, categories
       previousItems: [...items],
     }])
 
-    const wasLearned = learnedSetRef.current.has(item.id)
+    setDifficulty(prev => ({
+      ...prev,
+      [item.id]: {
+        correct: prev[item.id]?.correct || 0,
+        incorrect: (prev[item.id]?.incorrect || 0) + 1,
+        lastSeen: Date.now(),
+      }
+    }))
 
-    if (wasLearned) {
+    if (viewMode === 'learned') {
       setLearnedIds(learnedIds.filter(i => i !== item.id))
-      setUndoMessage('Cofnięto do nauki')
+      setUndoMessage('Przeniesiono do przerobienia')
+      removeCurrentItemAndAdvance()
     } else {
-      setUndoMessage('Pominięto')
+      setUndoMessage('Do powtórki')
+      advanceToNext()
     }
     setShowUndo(true)
-    advanceToNext()
-  }, [items, currentIndex, learnedIds, setLearnedIds, advanceToNext])
+  }, [items, currentIndex, learnedIds, setLearnedIds, setDifficulty, viewMode, removeCurrentItemAndAdvance, advanceToNext])
 
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if (items.length === 0) return
@@ -293,14 +392,15 @@ export default function FlashcardApp({ initialQuestions, instructors, categories
   const resetProgress = useCallback(() => {
     if (confirm('Czy na pewno chcesz wyczyścić cały postęp?')) {
       setLearnedIds([])
+      setDifficulty({})
       setHistory([])
       const emptySet = new Set<string>()
-      const newItems = filterItems(initialQuestions, emptySet, selectedInstructors, selectedCategories, selectedTags, showLearned)
+      const newItems = filterItems(initialQuestions, emptySet, selectedInstructors, selectedCategories, selectedTags, viewMode, searchQuery)
       setItems(newItems)
-      updateSession({ currentIndex: 0 })
+      updateSession({ currentIndex: 0, viewMode: 'to-learn' })
       setKey(k => k + 1)
     }
-  }, [setLearnedIds, filterItems, initialQuestions, selectedInstructors, selectedCategories, selectedTags, showLearned, updateSession])
+  }, [setLearnedIds, setDifficulty, filterItems, initialQuestions, selectedInstructors, selectedCategories, selectedTags, viewMode, searchQuery, updateSession])
 
   const clearFilters = useCallback(() => {
     updateSession({
@@ -325,7 +425,7 @@ export default function FlashcardApp({ initialQuestions, instructors, categories
   const currentItem = items[currentIndex]
 
   return (
-    <main className="h-screen p-2 md:p-4 flex flex-col overflow-hidden">
+    <main className="h-full p-2 md:p-4 flex flex-col overflow-hidden">
       <div className="max-w-2xl mx-auto w-full flex flex-col h-full gap-2">
         <ProgressHeader
           current={items.length > 0 ? currentIndex + 1 : 0}
@@ -336,29 +436,32 @@ export default function FlashcardApp({ initialQuestions, instructors, categories
           onReset={resetProgress}
         />
 
-        <div className="flex items-center justify-between px-1">
-          <span className="text-caption text-[var(--foreground-secondary)]">
-            {counts.toLearn} do nauki · {counts.learned} nauczone
-          </span>
-          <label className="flex items-center gap-2 cursor-pointer">
-            <span className="text-caption text-[var(--foreground-secondary)]">
-              Pokaż nauczone
-            </span>
-            <button
-              role="switch"
-              aria-checked={showLearned}
-              onClick={() => setShowLearned(!showLearned)}
-              className={`relative w-11 h-6 rounded-full transition-colors ${
-                showLearned ? 'bg-[var(--accent)]' : 'bg-[var(--control-bg)]'
-              }`}
-            >
-              <span
-                className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${
-                  showLearned ? 'translate-x-5' : 'translate-x-0'
-                }`}
-              />
-            </button>
-          </label>
+        <SearchInput
+          value={searchQuery}
+          onChange={setSearchQuery}
+        />
+
+        <div className="flex bg-[var(--control-bg)] rounded-lg p-1">
+          <button
+            onClick={() => setViewMode('to-learn')}
+            className={`flex-1 py-2 px-4 rounded-md text-subhead font-medium transition-all ${
+              viewMode === 'to-learn'
+                ? 'bg-white dark:bg-[var(--background-secondary)] text-[var(--foreground)] shadow-sm'
+                : 'text-[var(--foreground-secondary)]'
+            }`}
+          >
+            Do przerobienia ({counts.toLearn})
+          </button>
+          <button
+            onClick={() => setViewMode('learned')}
+            className={`flex-1 py-2 px-4 rounded-md text-subhead font-medium transition-all ${
+              viewMode === 'learned'
+                ? 'bg-white dark:bg-[var(--background-secondary)] text-[var(--foreground)] shadow-sm'
+                : 'text-[var(--foreground-secondary)]'
+            }`}
+          >
+            Nauczone ({counts.learned})
+          </button>
         </div>
 
         <FilterPanel
@@ -411,16 +514,32 @@ export default function FlashcardApp({ initialQuestions, instructors, categories
                 className="h-full flex items-center justify-center card-apple px-8"
               >
                 <div className="text-center">
-                  <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-[var(--success)]/10 flex items-center justify-center">
-                    <svg className="w-6 h-6 text-[var(--success)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
+                  <div className={`w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center ${
+                    viewMode === 'to-learn' && counts.toLearn === 0
+                      ? 'bg-[var(--success)]/10'
+                      : 'bg-[var(--accent)]/10'
+                  }`}>
+                    {viewMode === 'to-learn' && counts.toLearn === 0 ? (
+                      <svg className="w-6 h-6 text-[var(--success)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    ) : (
+                      <svg className="w-6 h-6 text-[var(--accent)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                      </svg>
+                    )}
                   </div>
                   <p className="text-headline text-[var(--foreground)] mb-1">
-                    {counts.toLearn === 0 ? 'Wszystko nauczone!' : 'Brak pytań'}
+                    {viewMode === 'to-learn'
+                      ? (counts.toLearn === 0 ? 'Wszystko nauczone!' : 'Brak pytań')
+                      : (counts.learned === 0 ? 'Brak nauczonych' : 'Brak pytań')
+                    }
                   </p>
                   <p className="text-caption text-[var(--foreground-secondary)]">
-                    {counts.toLearn === 0 ? 'Świetna robota!' : 'Zmień filtry'}
+                    {viewMode === 'to-learn'
+                      ? (counts.toLearn === 0 ? 'Świetna robota!' : 'Zmień filtry')
+                      : (counts.learned === 0 ? 'Ucz się, aby dodać pytania tutaj' : 'Zmień filtry')
+                    }
                   </p>
                 </div>
               </motion.div>
