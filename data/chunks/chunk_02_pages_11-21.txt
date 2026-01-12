@@ -1,0 +1,472 @@
+=== Strona 11 ===
+ 
+ 
+ 
+13. Rodzaje i własności filtrów cyfrowych. Odbiór optymalny 
+sygnałów cyfrowych. [SYMSE, CYPS] 
+ 
+Filtry cyfrowe można podzielić na dwie grupy: 
+1.​ Filtry o skończonej odpowiedzi impulsowej (SOI, ang. finite impulse response 
+– FIR) 
+Filtry FIR są obecnie częściej stosowane niż IIR z powodu następujących zalet: 
+●​ Implementacja filtrów FIR może być łatwo zrównoleglona, a niektóre 
+procesory wręcz wspomagają operacje sumy iloczynów pozwalając obliczać 
+wynik filtracji w znikomej liczbie cykli zegara. 
+●​ Projektowanie filtrów FIR jest znacznie łatwiejsze niż filtrów IIR. 
+●​ Filtry FIR są zawsze stabilne, gdyż w ich funkcji transmitancji występują tylko 
+zera, więc nie ma rekursywności mogącej spowodować niestabilność. 
+●​ W wielu zastosowaniach (przetwarzanie bieżącego sygnału w blokach, 
+przetwarzanie obrazów) skończona odpowiedź impulsowa jest bardzo 
+pożądana. 
+●​ Łatwo jest uzyskać w tego typu filtrach liniową fazę, filtry z liniową fazą 
+opóźniają wszystkie składowe sygnału w jednakowym stopniu. 
+Jedynymi, choć istotnymi, wadami filtrów FIR w porównaniu do qsIIR są: 
+●​ większa złożoność obliczeniowa, 
+●​ większe zapotrzebowania na pamięć operacyjną. 
+ 
+2.​ Filtry o nieskończonej odpowiedzi impulsowej (NOI, ang. infinite impulse 
+response – IIR) 
+Wynikają z tego dwie podstawowe zalety filtrów IIR w porównaniu do FIR: 
+●​ Niska złożoność obliczeniowa. 
+●​ Niewielkie zapotrzebowanie na pamięć operacyjną. 
+Te zalety spowodowały duże zainteresowanie filtrami IIR i burzliwy rozwój teorii ich 
+projektowania w latach 70. XX w., które przypadają na początki rozwoju technik 
+cyfrowego przetwarzania sygnałów, gdy nie były dostępne procesory o odpowiedniej 
+mocy obliczeniowej. 
+Do wad filtrów IIR należy zaliczyć: 
+ 
+ 
+
+
+=== Strona 12 ===
+ 
+●​ Rekursywność filtru wprowadza potencjalne zagrożenie utraty stabilności 
+(odpowiedź filtru w sposób niekontrolowany narasta do nieskończoności); 
+niestabilność może mieć miejsce wtedy, gdy bieguny transmitancji (miejsca 
+zerowe wielomianu w mianowniku) znajdą się poza okręgiem jednostkowym 
+na płaszczyźnie zespolonej. 
+●​ Projektowanie filtrów IIR jest znacznie trudniejsze niż w przypadku filtrów FIR 
+– nie tylko ze względu na dodatkowy warunek zapewnienia stabilności. 
+●​ Filtry IIR są znacznie bardziej wrażliwe na błędy zaokrągleń: zaokrąglenia 
+wartości współczynników mogą znacząco zmienić charakterystykę, a 
+zaokrąglenia wartości sygnału i wyników pośrednich wprowadzają szum, który 
+może się akumulować. 
+●​ Nie można ich zaimplementować jako filtrów o liniowej fazie, czyli takich, które 
+wprowadzają takie samo opóźnienie grupowe dla wszystkich składowych 
+częstotliwościowych przepuszczanego sygnału. 
+ 
+https://elektronikab2b.pl/technika/33352-projektowanie-filtrow-cyfrowych 
+ 
+14. Rodzaje zasobów komunikacyjnych wykorzystywanych w 
+telekomunikacji oraz odpowiadające im technologie. 
+ 
+●​ światłowód - sieci optyczne DWDM (szkieletowa sieć transmisyjna),  
+●​ częstotliwości - gsm, lte, 5g, 
+●​ poczta - chód, bieg człowieka-kuriera. 
+ 
+15. Funkcje komunikacyjne systemów, ich wzajemne zależności i 
+dobre praktyki implementacji.   
+ 
+Protokoły komunikacyjne? Protokoły internetowe? 
+ 
+16. Architektura systemu do akwizycji i cyfrowego przetwarzania 
+sygnałów akustycznych. 
+Urządzenie wejściowe (mikrofon), program nasłuchujący wejście mikrofonu, 
+biblioteka do tego bo nie mam pojęcia jak to się robi niskopoziomowo, (wejście jako 
+mikrofon, wyjście do pliku dźwiękowego). 
+ 
+17. Jak sprawdzić, czy dostępne w pamięci komputera tekst 
+encyklopedii i sekwencja próbek dźwięku dadzą się dobrze 
+skompresować?  
+ 
+ 
+ 
+
+
+=== Strona 13 ===
+ 
+-​
+oznaczać obszary ciszy 
+-​
+dla muzyki w której różnice między kanałami stereo są nieznaczne 
+można zapisywać dokładnie zsumowany sygnał (mono), a różnice (które będą 
+niewielkie) kodować oszczędniejszym sposobem. 
+-​
+powtarzające się znaki kodować razem np hhh->3h, nie pamiętam nazwy, 
+generalnie usuwanie informacji nadmiarowej 
+18. Na jakiej podstawie należy dobierać protokół transportu danych 
+między aplikacjami?  
+ 
+-​
+bezpieczeństwo (czy dane będą musiały być szyfrowane) 
+-​
+jakie dane będą transportowane pomiędzy aplikacjami (krótka informacja, pliki 
+duże/małe) 
+-​
+pull vs push — czy protokół powinien być synchroniczny (klient odpytuje 
+serwer, najczęściej przez protokół HTTP — REST), czy asynchroniczny (np. 
+async message queue typu Apache Kafka, może też być HTTP, wtedy 
+rozwiązaniem mogą być Webhooki) [przyp. 2022] 
+-​
+połączeniowy vs bezpołączeniowy 
+ 
+19. 
+Możliwości 
+połączenia 
+radioteleskopu 
+w Kampinosie z 
+oddalonym 
+ośrodkiem 
+obliczeniowym, 
+umożliwiającego 
+przesyłanie danych ze szczytową szybkością 15 Gb/s. 
+ 
+W Kampinosie nie ma praktycznie zasięgu sieci (sprawdziłem...), kabel też ciężko 
+położyć… 5G? 
+ 
+20. Problemy związane z wewnątrzbudynkowym lokalizowaniem 
+stacji mobilnej (smartfon, tablet, laptop). 
+ 
+Ściany, inne urządzenia, dużo urządzeń w małej przestrzeni, interferencje… 
+Brak sygnału GPS 
+ 
+http://www.benchmark.pl/testy_i_recenzje/jak-poprawic-zasiec-sieci-wifi.html 
+ 
+https://apd.usos.pw.edu.pl/diplomas/37885/ 
+^ “System do lokalizacji użytkownika w oparciu o pomiary mocy sygnałów w sieci 
+Wi-Fi” — praca inżynierska złożona 30 stycznia 2021, promotorem był Tomaszewski 
+ 
+21. Zastosowanie sprzężenia zwrotnego decyzji w protokołach 
+telekomunikacyjnych. 
+ 
+ 
+ 
+
+
+=== Strona 14 ===
+ 
+Sprzężenie zwrotne - jest to reakcja odbiorcy na komunikat nadawcy. 
+ 
+-​
+Request-Response 
+-​
+ACK 
+ 
+22. Projektowanie w cyklu życia systemów telekomunikacyjnych. 
+[TSST] 
+ 
+??? 
+ 
+Też tak średnio, bo nawet ukochany przez naszych doktorów Ericsson adoptuje 
+Agile dość mocno w swoim biznesie: 
+https://www.ericsson.com/en/blog/2020/1/agile-and-lean-mindset-at-ericsson 
+https://www.ericsson.com/en/blog/3/2022/4/rd-center-in-od-poland  
+ 
+ 
+ 
+ 
+Projektowanie urządzeń i systemów 
+telekomunikacyjnych 
+ 
+1. Kryteria oceny używane przy projektowaniu urządzeń i systemów 
+telekomunikacyjnych [...] 
+ 
+●​ gubione dane (Packet Loss),  
+●​ prędkość przesyłu, 
+●​ jakość, 
+●​ cena (ostatnia mila). 
+ 
+ 
+ 
+
+
+=== Strona 15 ===
+ 
+2. Pozatechniczne aspekty projektowania urządzeń, systemów i 
+sieci telekomunikacyjnych. [OST] 
+ 
+●​ rozwiązania podobne,  
+●​ czy ktoś w ogóle będzie korzystał - czy da radę skorzystać,  
+●​ czy zbyt skomplikowane,  
+●​ zarobek w stosunku do ceny 
+●​ jak szybko się przedawni 
+●​ no wiadomo, że kabla nie położysz w solidnej skale ani nie przeorasz 
+autostrady dla światłowodu, a weź się dogadaj z właścicielami ziemi 
+●​ czy da radę w miarę łatwo upgrade’ować urządzenia w sieci w przypadku 
+wprowadzenia jakiejś sieci nowej generacji (jak nie wiem np. z pakietówką w 
+GSM - GPRS) 
+ 
+3. Cechy systemu cyfrowego decydujące o wyborze technologii, w 
+jakiej powinien on być zrealizowany. [UCYF] 
+ 
+Pewnie tutaj chodzi o ASIC / FPGA / SoC: 
+●​ Ile chcemy wyprodukować urządzeń: 
+○​ bardzo dużo — najlepiej ASIC, 
+○​ dość mało — FPGA, 
+○​ prototyp lub pierwsza wersja, która nie wiemy jak się sprzeda — SoC; 
+●​ Jak będziemy musieli dostrajać produkt, czy znamy dokładnie wymagania: 
+○​ wymagania się nie zmienią nigdy dla tej wersji produktu — ASIC, 
+○​ mogą się zmienić za jakiś czas — FPGA, 
+○​ będą się zmieniać często lub nawet będzie konieczny update przez 
+sieć — SoC; 
+●​ Energooszczędność: ASIC najbardziej, SoC najmniej; 
+●​ Budżet: 
+○​ ASIC najtańsze jednostkowo, najdroższe ogólnie, bo jest duży koszt 
+początkowy, żeby rozkręcić taśmę produkcyjną, więc żeby się opłacało, 
+trzeba wyprodukować tysiące jak nie miliony urządzeń, 
+○​ FPGA i SoC droższe jednostkowo i tańsze ogólnie przy mniejszym 
+nakładzie; 
+●​ Czas do wejścia na rynek (Time To Market): 
+○​ ASIC najdłużej, bo trzeba zaprojektować układ nie tylko logicznie w 
+jakimś VHDLu, ale też fizycznie, rozkręcić taśmę i takie tam, 
+○​ FPGA krócej, bo trzeba zaprogramować logikę w VHDLu czy Verilogu, 
+○​ SoC najkrócej, bo można zaprogramować w C, czy innym 
+niskopoziomowym języku, ale i tak to będzie o niebo szybciej niż 
+VHDL. 
+ 
+ 
+ 
+
+
+=== Strona 16 ===
+ 
+4. Jak osiągnąć równowagę między elastycznością (łatwością 
+modyfikacji) i wydajnością realizacji systemu cyfrowego? [UCYF] 
+ 
+Można zastosować rozwiązanie hybrydowe — ASIC do najbardziej krytycznych i 
+trudnych do zrealizowania na CPU zadań, SoC do wszystkich innych. 
+Przykładem może być Apple T2 chip, który jest ASIC i służy do konkretnych zadań, 
+które są dość mało wydajne na CPU, np. szyfrowanie, albo uwierzytelnianie 
+biometryczne. 
+Szyfrowanie zaimplementowane na T2 to szyfrowanie symetryczne AES, którego nie 
+da się zmienić przez update systemu, ale za to jest bardzo wydajne. To jest ta 
+równowaga. 
+ 
+5. Czy systemy cyfrowe są tańsze w porównaniu z systemami 
+analogowymi, biorąc pod uwagę cykl życia systemu (specyfikacja, 
+projektowanie, wytwarzanie, utrzymanie, rozszerzanie możliwości)? 
+[UCYF] 
+ 
+https://livesound.pl/tutoriale/3938-technika-cyfrowa-podstawy.-zacznijmy
+-od-poczatku. 
+https://strefainzyniera.pl/artykul/1037/czujniki-analogowe-i-cyfrowe 
+ 
+Czujnik cyfrowy: 
+ 
+●​ specyfikacja - ... 
+●​ projektowanie 
+- prostota układów realizujących operacje logiczne i 
+arytmetyczne na zmiennych binarnych, łatwość ich generowania 
+●​ wytwarzanie - brak konieczności wzmacniania sygnału 
+●​ utrzymanie - pewność transmisji cyfrowej, łatwość zapamiętywania zmiennych 
+binarnych 
+●​ rozszerzanie możliwości - większe, przetwarzanie sygnału cyfrowego jest 
+prostsze 
+ 
+ 
+6. Do czego stosujemy języki opisu sprzętu HDL? Dlaczego w 
+niektórych z tych zastosowań nie możemy stosować uniwersalnych 
+języków programowania? [UCYF] 
+ 
+ 
+Pierwotną ideą stojącą za językami HDL była chęć modelowania układów cyfrowych 
+w sposób w pewnym stopniu podobny do sposobu wytwarzania oprogramowania dla 
+ 
+ 
+
+
+=== Strona 17 ===
+ 
+komputerów ogólnego przeznaczenia. Dopiero z czasem zauważono, że języki te 
+można również wykorzystać w procesie syntezy, tj. translacji opisu słownego w tym 
+przypadku, poprzez opis sieci połączeń, do fizycznej implementacji w strukturach 
+programowalnych. Najpopularniejszymi zestandaryzowanymi językami HDL są 
+VHDL oraz Verilog (z rozszerzeniem SystemVerilog). Obecnie języki HDL, choć 
+ustępują miejsca rozwiązaniom wyższego poziomu na tym polu, są także używane w 
+procesie weryfikacji układów cyfrowych (funkcjonalnej, czasowej). Uniwersalne 
+języki programowania projektowane z myślą o komputerach ogólnego przeznaczenia 
+(zawierajacych mikroprocesor) w diametralnie odmienny sposób podchodzą do 
+kwestii takich jak: przechowywanie zmiennych, czas, etc. Języki ogólnego 
+przeznaczenia traktują te kwestie w sposób bardzo pobłażliwy, tzn. ukrywają przed 
+programistą aspekty fizyczne, skupiając się jedynie na algorytmicznym i 
+abstrakcyjnym sednie danego problemu, pozostawiajac resztę kompilatorom i 
+systemom operacyjnym.  
+ 
+ 
+ 
+7. Procedury testowania sprzętowej realizacji zaprojektowanego  
+systemu teleinformatycznego. Jakie cechy/własności/parametry 
+można/powinniśmy testować? [TSST] 
+ 
+??? 
+ 
+8. Ocena jakości oprogramowania: miary, metody, problemy. 
+ 
+Najlepszą metryką jakości oprogramowania jest stosunek liczby błędów, usterek i 
+awarii aplikacji do liczby aktywnych użytkowników w jakimś okresie czasowym 
+(miesiąc, kwartał, rok). 
+Istnieje jednak o wiele więcej metod, niektóre z nich to: 
+●​ pokrycie kodu produkcyjnego testami (%), w samym pokryciu można 
+wymienić procentowe pokrycie funkcji, linijek kodu, czy gałęzi (branch: ify, 
+switche); 
+●​ zadowalające wyniki testów wydajnościowych; 
+●​ zadowalające metryki biznesowe, tutaj może być dosłownie cokolwiek, co 
+obchodzi daną firmę: 
+○​ liczba wygenerowanych faktur w systemie fakturującym, 
+○​ liczba 
+wywołań 
+API, 
+np. 
+w 
+usłudze 
+udostępniania 
+zdarzeń 
+pogodowych, 
+●​ zadowalające metryki techniczne, takie jak: 
+○​ zużycie pamięci przez aplikację, 
+○​ liczba zdrowych podów w Kubernetesie, 
+○​ obciążenie bazy danych, 
+ 
+ 
+
+
+=== Strona 18 ===
+ 
+○​ liczba błędów w wywołaniach API (np. 500 Internal Server Error, czy 
+404 Not Found). 
+Do tych metryk już chyba cały świat używa Grafany, więc można ją utożsamiać z 
+wizualizacją tych wszystkich metryk. 
+Podsumowując, jeśli ludzie chcą nadal płacić za nasz produkt albo używać 
+bezpłatnie, jeśli w to celujemy, robimy dobrą robotę. 
+ 
+9. Walidacja, weryfikacja i testowanie systemów wbudowanych. 
+[TSST?] 
+ 
+https://www.embedded.com/the-basics-of-embedded-software-testing-part-1/  
+ 
+10. Zapewnianie wiarygodności (odpowiedniego stopnia zaufania 
+do 
+poprawności 
+działania) 
+urządzeń 
+i 
+systemów 
+telekomunikacyjnych. [ZST, SIP] 
+ 
+QoS? 
+Z zaufaniem kojarzy mi się też autoryzacja, autentykacja i szyfrowanie (ale to 
+bardziej BUS). 
+ 
+Sieci telekomunikacyjne 
+ 
+1. Co powinien wziąć pod uwagę projektant wirtualnych sieci 
+prywatnych (VPN)? [ZST] 
+ 
+https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&ved=2ahUK
+EwjC0bWw58bmAhXKY1AKHSXKDzgQFjACegQIBhAC&url=https%3A%2F%2Fww
+w.wt.pw.edu.pl%2Fcontent%2Fdownload%2F618%2F3160%2Ffile%2Fsiergiejczyk.p
+df&usg=AOvVaw0p9XomoV0SQinPhZl8us4c  
+ 
+Sieć VPN w założeniu powinna zapewniać: poufność, integralność i autentyczność 
+przesyłanych danych. Ogólnie wyróżniamy trzy powszechnie stosowane rodzaje 
+sieci VPN: zaufany VPN, bezpieczny VPN oraz hybrydowy VPN. 
+ 
+Zabezpieczenia VPN działają zwykle na urządzeniach firewall – zaporach 
+sieciowych, jednak ich projektowanie można wykonać oddzielnie. Realizują one 
+bowiem inne, dla siebie specyficzne założenia ochrony.  
+ 
+Projektując zabezpieczenia VPN należy kolejno przechodzić przez następujące 
+Netapy: 
+ 
+ 
+
+
+=== Strona 19 ===
+ 
+ 
+●​ Ustalenie usług systemu informatycznego wymagających ochrony VPN. 
+●​ Oszacowanie znaczenia usług dostępnych poprzez VPN dla instytucji, 
+określane zazwyczaj w odniesieniu do realizowanych bądź wspomaganych 
+zadań biznesowych instytucji. 
+●​ Specyfikacja wymagań bezpieczeństwa, której wynik umożliwia dokonanie 
+wyboru co do użycia odpowiedniej technologii zabezpieczeń (algorytmów 
+szyfrowania, funkcji haszujących, metod uwierzytelniania i środków ochrony 
+przed awariami). 
+●​ Ustalenie struktury i topologii sieci VPN. W schemacie sieci VPN należy 
+przedstawić lokalizację urządzeń i klientów VPN oraz tunele site-site (w 
+topologii kraty lub zcentralizowanej) i client-site. 
+●​ Specyfikacja zabezpieczeń dla każdego tunelu VPN. Powinna zawierać takie 
+parametry, jak: metoda uwierzytelniania VPN, algorytmy szyfrowania i 
+uwierzytelniania wiadomości, w przypadku tuneli IPSec także tryb fazy 1 IKE, 
+grupę Diffiego-Hellmana, PFS i Replay Protection, NAT-T, czasy renegocjacji 
+SA, Dead Peer Detection. 
+●​ Specyfikacja urządzeń/klientów VPN zawierająca parametry, które mogą być 
+negocjowane. Dla tuneli IPSec są to m.in.: adresacja urządzenia/klienta VPN, 
+domena VPN, wspierane metody uwierzytelniania i szyfrowania, wspierane 
+grupy Diffiego-Hellmana, wspierane opcje ochrony, obsługa NAT-T [4].  
+ 
+Parametry, które pomogą w wyborze odpowiedniego sprzętu, jak i oprogramowania 
+dla projektowanej sieci VPN to między innymi: 
+ 
+●​ parametry wydajnościowe,  
+●​ jak najwyższa ciągła przepustowość, 
+●​ parametry bezpieczeństwa, jak wspierane mechanizmy uwierzytelniania i 
+szyfrowania, 
+●​ maksymalna liczba jednoczesnych połączeń, 
+●​ integracja z istniejącą infrastrukturą sieciową, 
+●​ dostępność wsparcia technicznego i łatwa możliwość rozbudowy. 
+ 
+2. 
+Zapewnienie 
+odporności 
+sieci 
+telekomunikacyjnych 
+na 
+nieprzewidziane zjawiska. [TSST?] 
+ 
+https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&ved=2ahUK
+Ewixi93c6sbmAhWDoaQKHTfsB6wQFjAAegQIAxAC&url=http%3A%2F%2Fyadda.ic
+m.edu.pl%2Fyadda%2Felement%2Fbwmeta1.element.baztech-article-BATA-0013-0
+023%2Fc%2Fhttpwww_itl_waw_plczasopismatiti20103-43.pdf&usg=AOvVaw2oIEbB
+Xuvnd1IzSprjbr5j  
+ 
+ 
+ 
+
+
+=== Strona 20 ===
+ 
+3. Wybór medium transmisji dla poszczególnych obszarów 
+architektury sieci telekomunikacyjnej. [PTC?] 
+ 
+●​ Near-field (NFC) - bezprzewodowo (częstotliwości) 
+●​ Body 
+(BAN), 
+Personal 
+(PAN), 
+Near-me (NAN) - bezprzewodowo 
+(częstotliwości) WPAN, Bluetooth, ZigBee, IrDA 
+●​ Local (LAN) - bezprzewodowo (częstotliwości) Ethernet, WiFi 
+●​ Backbone - kabel, światłowód, PSTN 
+●​ Metropolitan (MAN) - DWDM? 
+●​ Wide (WAN) - bezprzewodowo, światłowód? 
+●​ Cloud (IAN) - łączenie endpointów głosowych i danych “over IP” 
+●​ Internet 
+●​ Interplanetary Internet - wiązka światła wysłana w kosmosie 
+https://en.wikipedia.org/wiki/Wide_area_network 
+ 
+4. Metody i algorytmy stosowane w komunikacji video w sieci 
+Internet. [PTC, LPTC] 
+ 
+Używa się macierzy dyskretnej transformacji kosinusowej (DCT) 
+ 
+●​ ZigZag - używane w kompresji JPEG 
+●​ MPEG-2 - zastosowano kodowanie RLE – ang. Run-Length Encoding. W 
+miejsce sekwencji powtarzających się symboli przesyłana jest informacja o jej 
+długości, co pozwala skrócić słowo 
+●​ Kodowanie Huffmana - Kolejnym etapem w kompresji MPEG jest kodowanie 
+słów powstałych w wyniku RLE tak aby uzyskać ciąg binarny o wysokim 
+stopniu kompresji. Ponieważ w tym przypadku nie możemy już tracić 
+informacji należy zastosować wybrany algorytm kodowania bezstratnego. 
+Powszechnie stosowane jest kodowanie Huffmana, które przekształca słowa 
+w binarne symbole kodowe o zmiennej długości.

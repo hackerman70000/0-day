@@ -1,0 +1,434 @@
+=== Strona 61 ===
+ 
+ 
+dr inż. P. Gajowniczek 
+ 
+1. Routing w sieciach IP. 
+ 
+Omówiłem podziały: statyczny - dynamiczny, wewnątrz - międzydomenowy, distance 
+vector - link state. Gajowniczek dopytał jeszcze na podstawie czego dokładnie 
+wybierana jest ścieżka w OSPF. Odpowiedź że najważniejsze są ustawienia admina, 
+a w następnej kolejności rozpatrywane są metryki łączy na ścieżce go 
+usatysfakcjonowała. 
+ 
+2. Routing międzyoperatorski (miedzydomenowy) - protokoły, metryki, pytał 
+dość dokładnie i drążył temat. 
+ 
+3. Co to DNS? Jakie dodatkowe informacje zawierają wpisy w tabeli + opisać 
+typy wpisów 
+dr inż. J. Domaszewicz 
+ 
+1. Podstawy REST API.  
+ 
+2. Pojęcie informacji. 
+ 
+3. Transformata DCT 
+ 
+4. kwantyzacja (od dr. Domaszewicza). Trzeba było opisać czym jest i po co. 
+Jakieś zastosowania w rzeczywistości. Dodatkowo dopytano mnie czy wiem 
+czym się różni równomierna od nierównomiernej. Na koniec... pytanie gratis. 
+Czy w językach programowania istnieje kwantyzacja.  
+ 
+Wcale nie chodziło o skończoną alokację pamięci dla typów (float, int itp) tylko o 
+stwierdzenie, że nie da się zapisać liczby niewymiernej w jakiejkolwiek postaci, bo 
+wymagałoby to nieskończonych zasobów, których nie mamy. To było dość luźno 
+powiązane z programowaniem, ale cóż 
+ 
+5. Jakie własności sygnału umożliwiają jego efektywna kompresję bezstratną? 
+Powiedziałam, że powtarzalność, bo możemy zakodować sekwencję oraz liczbę 
+powtórzeń oraz to, że pewne symbole występują częściej niż inne -> kodowanie 
+Huffmana. Wystarczyło. 
+ 
+6. Co to jest kwantyzacja równomierna i nierównomierna? 
+ 
+ 
+
+
+=== Strona 62 ===
+ 
+ 
+dr inż. M. Średniawa 
+ 
+1. Sieci NGN. 
+ 
+Powołałem się na dokument ITU, wymieniając główne postulaty. W tym co 
+powiedziałem brakowało mu słowa "konwergencja" - przy opisie różnorodności 
+usług. Warto użyć odpowiadając na to pytanie. 
+ 
+2. IoT - protokoły i przykładowe aplikacje (pytanie związane z pracą). 
+ 
+3. Omówienie ogólnej charakterystyki systemu IMS. 
+ 
+4. Główne założenia 5G 
+ 
+prof. dr hab. inż. A. Jakubiak 
+ 
+1. Zasada dualności na znak sygnałowca. 
+ 
+ 
+Jak NIE robić znaku sygnałowca. 
+ 
+2. Charakterystyka widmowa systemów liniowych, albo coś takiego. Znaku 
+sygnałowca nie było, bo słyszałem jak komisja sprawdzała przebieg studiów, 
+czy był PSYT/PSYB realizowany. Nie było - ale pytanie i tak poleciało. Jakubiak 
+ostro męczył, łącznie z pisaniem i przekształcaniem wzorów. Na koniec 
+wyjaśnił o co mu chodziło, żeby "zrealizować cel kształcenia". 
+ 
+3. (chyba nie zauwazył znaku sygnałowca): Co Pan wie o transmitancji? 
+ 
+ 
+ 
+
+
+=== Strona 63 ===
+ 
+Co do pytania Jakubiaka należy powiedzieć  że to jest w dziedzinie częstotliwości, 
+bo potem mnie dopytywał czy w dziedzinie czasu też jest transmitancji, a jak nie to 
+co odpowiada transmitancji w dziedzinie czasu 
+ 
+Odp: transmitancja jest tylko w dziedzinie czestotliwości, w dziedzinie czasu 
+odpowiada jej odpowiedź impulsowa. 
+ 
+4. Co to system liniowy, co to zasada superpozycji oraz co to kombinacja 
+liniowa sygnałów. 
+. 
+dr hab. inż. J. P. Turkiewicz 
+ 
+1. Czy da się zaimplementować optycznie sieć neuronowa. Jakie są 
+zagrożenia.  
+ 
+2. jak charakterystyka mediów transmisyjnych może przyczynić się do rozwoju 
+sektora teleinformatycznego (z dalszego omawiania wynikło, że chodziło tu o 
+cechy mediów, słowo charakterystyka trochę nie trafione było). 
+ 
+3. Wpływ charakterystyki częstotliwościowej na transmisję/przepływność (nie 
+pamiętam). 
+ 
+Generalnie nie zrozumiałem pytania i to powiedziałem, Turkiewicz próbował 
+wytłumaczyć ale nie pomógł więc zacząłem od tego, że jak zwiększa się 
+częstotliwość to zwiększa się tłumienie, Turkiewicz powiedział, że zgadza się ale 
+tłumienie, dyspersje itp to pomińmy, więc powiedziałem,że nadal nie rozumiem, on 
+narysował mi jakieś widmo i charakterystykę filtru i się spytał co wyjdzie - 
+powiedziałem, że obetnie..., potem narysował prostokątny sygnał i jaki będzie na 
+wyjściu - chodziło o to, że będzie postrzępiony - nie będzie ładny. Potem 
+powiedziałem coś o tw. Shannona i że jak jest idealnie to że pasmo ~ przepływność i 
+Turkiewicz, że ok, ale czy da się więcej? - prawidłowa odpowiedź to, że tak bo mamy 
+modulację.  
+ 
+4. Sieci dostępowe - ich właściwości i ograniczenia.  
+ 
+Pytanie zasadniczo podobne do tego powyżej. Zacząłem od tego, że sieci 
+dostępowe to tak zwana ostatnia mila i że są najdroższą częścią infrastruktury. 
+Turkiewicz nakierował żebym zaczął od podziału, więc podzieliłem na kable 
+miedziane (np. DSL, DOCSIS), światłowodowe (np. PON, aktywny Ethernet), oraz 
+radio (np. sieci komórkowe, Wi-Fi). Potem zapytał jakie mają właściwości, no to 
+powiedziałem że miedź ma dużą impedancję i ograniczone pasmo, światłowody 
+rozwiązują te problemy bo mają stosunkowo małe tłumienie i bardzo szerokie 
+ 
+ 
+
+
+=== Strona 64 ===
+ 
+pasmo, bo można przenosić nawet setki gigabitów na sekundę na dziesiątki lub setki 
+kilometrów, ale są inne częstotliwości nośnych, no a radio jest bezprzewodowe, ale 
+ma ograniczone pasmo no i jest podatne na warunki atmosferyczne i geometrię 
+terenu. Zapytał mnie co to znaczy dla radia, podając na przykład “płaską pustynię 
+gdzie nigdy nie pada” i co wtedy? Po krótkiej wymianie powiedziałem że warunki są 
+stałe i że można użyć bardziej wyspecjalizowanego sprzętu, ale radio dalej ma 
+problem z wieloma użytkownikami i nadajnikami. Powiedział że jedno radio i jeden 
+użytkownik, no to odpowiedziałem że dalej jest ograniczone pasmo w stosunku do 
+pozostałych mediów. On powiedział że dobrze i co z tego wynika, dodałem tylko że 
+to oznacza niską przepływność, którą można zwiększyć modulując sygnał, ale nie w 
+nieskończoność, ponieważ zmodulowany sygnał jest bardziej podatny na 
+degradację. Powiedział że dobrze i prawda, ale żeby zapobiegać degradacji stosuje 
+się OFDM.  
+ 
+dr hab. inż. G. Stępniak 
+ 
+1. Właściwości kanału radiowego w komunikacji mobilnej. 
+ 
+2. Dyspersja w światłowodach, bardzo szczegółowo, metody kompensacji 
+pytanie o podstawowe parametry światłowodu: odp tłumienie i dyspersja źle, 
+tłumienie i wsp. dyspersji dobrze 
+ 
+Dyspersja modowa 
+Dyspersja modowa spowodowana rożnymi drogami propagacji modów. 
+Aby wyeliminować dyspersję modową używa się włókien gradientowych które mają 
+różne współczynniki załamania światła wewnątrz włókna. 
+ 
+ 
+Dyspersja chromatyczna 
+Dyspersja chromatyczna spowodowana różnicą w prędkości propagacji różnych 
+długości fal. Różne długości fal przemieszczają się z różnymi prędkościami. 
+Dyspersja materiałowa - zależność współczynnika załamania materiału od długości 
+fali. Zależność od długości fali współczynników załamania materiałów z jakich 
+wykonano światłowód. 
+Dyspersja falowodowa - Prędkość zależy od stosunku podziału mocy między rdzeń 
+a płaszcz. Dla fal dłuższych, fala jest słabo prowadzona w rdzeniu. 
+ 
+ 
+
+
+=== Strona 65 ===
+ 
+Zmiany podziału mocy różnych długości fal między rdzeń i płaszcz. Dla fal krótkich 
+światło jest skupione w rdzeniu. Dlatego też efektywny wsp. zał. jest zbliżony do 
+wsp. zał. rdzenia. Dla fal długich efektywny wsp. zał. jest zbliżony do wsp. zał. 
+płaszcza. 
+ 
+ 
+Dyspersja polaryzacyjna 
+Występuje w światłowodzie jednomodowym. Dwie różne polaryzacje światła 
+rozchodzą się z różnymi prędkościami. Wynika z różnicy prędkości propagacji 
+energii o danej długości fali, która jest podzielona na dwie osie polaryzacji ustawione 
+pod kątem prostym do siebie (jak pokazano na poniższym schemacie). 
+ 
+ 
+3. Dyspersja - rodzaje, opis, jak się kompensuje poszczególne rodzaje? 
+4. Twierdzenie shannona, co to, wzór, i ucieszył się jak użyłem słowa 
+“entropia” jak dopytał o miarę informacji 
+ 
+dr inż. M. Mycek 
+ 
+1. Pytanie z PSTKM. Nie pamiętam dokładnie pytania, ale chodziło o 
+wytłumaczenie, po co stosujemy te optymalizacje? Potem się dopytywał 
+jeszcze o metody (np. które zastosowanie ma alokacja przepływów), ale raczej 
+na luzie nie trzeba było pamiętać niczego dokładnie.  
+ 
+2. Warstwy funkcjonalne sieci i rola warstwy sterowania. 
+ 
+3. BGP. 
+ 
+ 
+
+
+=== Strona 66 ===
+ 
+ 
+4. Co to jest VPN, gdzie się używa i jak się realizuje? 
+ 
+5. Rola płaszczyzny zarządzania, sterowania i transportu w sieciach. 
+ 
+dr inż. M. Jarociński 
+ 
+1. Wykrywanie błędów transmisji w warstwie sieciowej/IP.  
+ 
+2. Czy ma znaczenie współpraca operatorów tel TFTekomunikacyjnych wobec 
+rutingu.  
+ 
+Chodziło o to, że tak, bo na styku biznesowym maja oni więcej wiedzy o penetracji 
+sieci, obciążeniu, klientach itd. Dotyczyło to też protokołów routingu, OSPF, BGP. 
+Trzeba podstawowe rzeczy o nich wiedzieć, że BGP męedzydomenowy, ustalane są 
+polityki rutingu przez administratorów, a OSPF wewnątrzdomenowy, wykorzystuje 
+Djikstrę do wyznaczania optymalnej ścieżki. Ogólnie baaardzo w porządku komisja i 
+atmosfera, nie ma co się stresować 🙂 Prezentacja oby nie przekraczała 10 minut, a 
+najlepiej 6-8 minut, bo komisja zaczyna się niecierpliwić pod koniec 🙂 
+ 
+2. Monitorowanie w sieci IP QoS [chodziło o powód stosowania] 
+ 
+Jeśli chodzi o monitorowanie to stosowane jest po to, aby sprawdzić czy nadawany 
+ruch jest zgodny z deklaracjami - wsio.  
+ 
+dr inż. D. Bursztynowski 
+ 
+1. Porównanie stosu TCP IP / OSI. 
+ 
+2. Rodzaje usług w chmurze. 
+ 
+Wymienienie PaaS, SaaS i IaaS z krótkim opisem i przykładem w pełni mu 
+wystarczyło, prof. Perlicki wspomniał jeszcze o CaaS'ie, ale już bardziej 
+informacyjnie. 
+ 
+3. Metody zapewnienia poprawnej/ciągłej transmisji (sformułowania dokładnie 
+nie pamiętam, ale było mocno ogólne) w sieciach IP. 
+ 
+Zacząłem od FEC i ARQ dokładnie. Po omówieniu FECa sugestia, że nie to miał na 
+myśli. No ok. Próbujemy dalej. 
+ 
+ 
+
+
+=== Strona 67 ===
+ 
+ 
+No to może QoS? Ciężko zapewnić w Internecie, bo duża różnorodność usług. 
+Potem trochę o podejściu w IntServ i DiffServ. B: niech Pan spróbuje na niższych 
+warstwach. Ja: ech i lecę dalej 
+ 
+Badanie parzystości bitów na poziomie ramek Ethernet? B: wyżej. 
+ 
+Routing zapewnia znajdowanie kolejnych ścieżek jak węzeł po drodze się przewróci. 
+Pakiety z jednej transmisji mogą dojść każdy inną drogą. B. w końcu zadowolony i 
+mój trud skończon. 
+ 
+4. Wszystko o routingu (p. Bursztynowski dopytywał "czym jest połączenie"). 
+ 
+5. Prokotoły routingu (podział, rodzaje itd, dobrze znać hasła typu Djikstra itp.). 
+ 
+6. Ogólne pytanie o ruting, czyli co to oznacza jakie mamy podziały IP, ad-hoc. 
+ 
+7. Klasyfikacje systemow routingu. Statyczny, dynamiczny oraz 
+miedzydomenowy i wewnątrz domenowy przy systemach autonomicznych. 
+ 
+prof. dr hab. inż. W. Burakowski 
+ 
+1. Co to znaczy, że sieć zapewnia jakość? 
+ 
+2. W jaki sposób można zapewnić QoS dla sieci IP. 
+ 
+3. IntServ wszystko co się wie. 
+ 
+dr hab. inż. M. Żotkiewicz 
+ 
+1. Jak działa komunikator internetowy. 
+ 
+2. Routing statyczny i dynamiczny. Dodatkowo, co jest wymieniane w ramach 
+tych protokołów, co to jest protokół routingu, co administrator musi robić w 
+sieciach z takimi typami routingu.  
+ 
+3. Protokoły routingu (co to jest, do czego służy, jakie są ich rodzaje, czy 
+możliwy byłby bez nich routing ?). 
+ 
+ 
+ 
+
+
+=== Strona 68 ===
+ 
+dr inż. M. Zych 
+ 
+1. Zarządzanie w sieciach telekomunikacyjnych.  
+ 
+Chodziło o bezpieczeństwo, dostępność itp. 
+ 
+dr hab. inż. A. Janicki 
+ 
+1. Jak efektywnie przesyłać obraz - trochę o jpg, png i kompresji.  
+ 
+2. Kodowanie źródłowe, bezstratne i stratne (opis, różnice, przykłady). 
+ 
+Kodowanie źródłowe. Tutaj to chodziło o to że dzięki temu mniej informacji 
+przesyłamy w kanale transmisyjnym i taka transmisja jest bardziej efektywna. 
+Pytanie od Janickiego.  
+ 
+3. Zalety i wady transmisji radiowej (zapewne A.Janicki bo najwięcej się 
+dopytywał).  
+Radio:: 
+zalety: 
+-dowiadujemy się różnych informacji 
+-zapewnia nam rozrywkę ( muzyka itp ) 
+wady: 
+-czasami mogą znaleźć nieprawidlowe muzyki z wulgaryzmem 
+-rzadko, ale się zdarza - rozmawia się w radiu na rózne nieodpowiednie tematy. 
+Telewizja: 
+zalety: 
+-zapewnia rozrywkę ( filmy, muzyka ) 
+- dobre żródło informacji ( wiadomości, pogoda itp. ) 
+- MegA przydatna podczas wielkiej NuDY ! < naj > :D 
+wady: 
+- treści niedozwolone dla młodszych ( filmy pornograficzne itp ) 
+-filmy zawierające przemoc 
+- może uzależnić ( bardzo prawdopodobne :D ) 
+4. Rozpoznawanie mowy - idea, zastosowanie. Powiedziałem o konwersji 
+mowa - tekst, dwa zdania o łańcuchach Markowa. 
+ 
+5. Różnice między transmisją przewodową i bezprzewodową 
+ 
+dr hab. inż. A. Bęben 
+ 
+ 
+ 
+
+
+=== Strona 69 ===
+ 
+1. Funkcje protokołów transportowych, np. TCP.  
+ 
+Trzeba pamiętać, żeby powiedzieć o retransmisji, w przypadku utraty pakietów i 
+powody utraty pakietów na poziomie protokołów transportowych.  
+ 
+2. Routing w sieci Internet - omówić. 
+ 
+3. Porównać komutację pakietów i kanałów pod kątem QoS. 
+ 
+dr P. Sapiecha 
+ 
+1. Kryptografia symetryczna i asymetryczna, porównać. 
+ 
+2. Porównać algorytm FFT i Karatsuby (budowa, złożoność obliczeniowa) - 
+pytanie bezpośrednio związane z tematyką pracy. 
+ 
+dr hab. inż. M. Kowalczyk 
+ 
+1. Transmisja cyfrowa i analogowa - który lepsza i jakie różnice. 
+ 
+Transmisja analogowa to jest zajmowanie całego pasma częstotliwości - wysyłany 
+jest cały sygnał w takiej postaci jak jest. W cyfrowej liczba poziomów jest 
+ograniczona - robimy modulacje, ale i tak jest tylko kilka stanów (2, lub więcej dla 
+wielowartościowej modulacji) - wiec cyfrowy dużo bardziej odporny na szumy.  
+ 
+2. Protokoły w telekomunikacji i co to jest ICMP. 
+ICMP (Internet Control Message Protocol) jest protokołem wykorzystywanym 
+w protokole internetowym TCP/IP do wymiany informacji między komputerami. 
+ICMP jest często używany do wykonywania diagnostyki sieci, takich jak 
+pingowanie, śledzenie ruchu sieciowego i wykrywanie błędów. ICMP może 
+również być używany przez sieć do wysyłania i odbierania komunikatów 
+informacyjnych. 
+3. Główne elementy toru transmisyjnego. Co to jest modulacja? Po co jest 
+stosowana? 
+ 
+Opisałem na przykładzie telefonii, że jest nadawca, sygnał od niego, filtrowanie, 
+próbkowanie, kwantyzacja i dalej modulacja w celu wysłania zakodowanych bitów. 
+Opisałem AM, FM, PM, QAM (coś o konstelacjach powiedziałem). Potem 
+demodulacja, czyli przeczytanie bitów na podstawie chwilowej charakterystyki 
+ 
+ 
+
+
+=== Strona 70 ===
+ 
+sygnału - np. amplitudy i fazy. Kowalczyk był zadowolony. Dodatkowo dał pytanie, 
+już na nic nie wpływające, o kody Graya. 
+ 
+4. Sposoby adresowania w sieciach IP, czyli co to IP dlaczego przypisuje się IP, 
+jakie są wersje i która jest lepsza i dlaczego; maska podsieci do czego. 
+ 
+5. Strategie ARQ i FEC. Co to jest, do czego stosowane, krótko opisać. 
+ 
+ARQ i FEC (Automatic Repeat reQuest i Forward Error Correction) to techniki 
+służące do poprawy jakości transmisji danych. ARQ jest stosowany do 
+wykrywania i naprawiania błędów w przesyłanych danych. Jest to technika 
+powtarzalnego żądania, w której nadawca wysyła dane, a odbiorca potwierdza 
+je i odsyła potwierdzenie. Jeśli nadawca nie otrzyma potwierdzenia, wysyła 
+dane ponownie. FEC (Forward Error Correction) jest techniką korekcji błędów, 
+w której do danych wysyłanych przez nadawcę dodawane są dodatkowe 
+informacje, które pozwalają odbiorcy na odkrycie błędów i ich naprawę. Obie 
+techniki są często stosowane w systemach bezprzewodowych, aby poprawić 
+jakość transmisji i zapobiec utracie danych. 
+ 
+6. Telnet vs SSH. 
+ 
+Telnet i SSH to protokoły sieciowe, które służą do przesyłania danych między 
+dwoma komputerami. Telnet jest protokołem, który umożliwia użytkownikowi 
+łączenie się i komunikowanie się z innym komputerem za pośrednictwem sieci. 
+SSH jest bardziej zaawansowanym protokołem, który zapewnia zabezpieczenia 
+i szyfrowanie danych podczas ich przesyłania między komputerami. Główną 
+różnicą między Telnetem a SSH jest to, że Telnet pozwala użytkownikom 
+wchodzić w interakcję zdalnie za pomocą tekstu, podczas gdy SSH zapewnia 
+pełną zdalną interakcję za pomocą grafiki. Ponadto SSH zapewnia znacznie 
+większy poziom zabezpieczeń niż Telnet, dzięki szyfrowaniu danych i 
+autoryzacji użytkowników. W związku z tym SSH jest znacznie lepszy niż 
+Telnet, szczególnie jeśli potrzebujesz zabezpieczenia i szyfrowania danych. 
+ 
+7. TCP vs UDP 
+ 
+TCP (Transmission Control Protocol) i UDP (User Datagram Protocol) są dwoma 
+protokołami sieciowymi używanymi do przesyłania danych między różnymi 
+urządzeniami. Różnice między nimi obejmują ich zasady kontroli przepływu, kontroli 
+błędów i uporządkowania danych. TCP jest protokołem kontroli przepływu, który 
+zapewnia wysoką wydajność, niezawodność i wiarygodność transmisji danych. 
+Zapewnia to kontrolę błędów i kontrolę przepływu, dzięki czemu dane są wysyłane i 
+odbierane w uporządkowany sposób. UDP jest protokołem bez kontroli przepływu, 
+co oznacza, że ​nie sprawdza, czy dane są wysyłane i odbierane w kolejności. Jest 
+szybszy niż TCP, ponieważ nie wymaga potwierdzenia dostarczenia danych. Nie ma

@@ -1,0 +1,1068 @@
+{
+  "questions": [
+    {
+      "question": "Czynniki wpływające na ocenę jakości transmisji danych przez klienta końcowego w sieci telekomunikacyjnej.",
+      "answer": "● opóźnienie - Na opóźnienie wpływają następujące czynniki:\n○ kodeki (opóźnienie pakietizacji)\n○ prędkość transmisji (opóźnienie transportu)\n○ odległość między nadajnikiem a odbiornikiem (czas propagacji)\n● utrata pakietów - Powodem może być przeciążenie łącza, zbyt duża ilość kolizji pakietów w sieci lokalnej\n● błędy bitowe - Powodem może być zużycie się nośnika lub złe warunki w kanale transmisji (niski poziom sygnału, zakłócenia)\n● jitter - zjawisko powszechne w sieciach IP, gdzie zdarza się, że datagramy docierają do odbiornika ze zmiennym opóźnieniem lub w błędnej kolejności.\n● kompresja - Największe współczynniki uzyskuje się przy kompresji stratnej, która usuwa część informacji z sygnału",
+      "category": "Usługi i ich jakość",
+      "tags": ["SIP"],
+      "source": "tele"
+    },
+    {
+      "question": "Jak mierzyć jakość usług telekomunikacyjnych?",
+      "answer": "UKE przeprowadziło tzw. drive testy w celu porównania jakości usług czterech operatorów na rynku.\n\nDrive Test – procedura badania jakości sieci komórkowej za pomocą testów wykonywanych poprzez specjalnie przystosowane do tego celu terminale znajdujące się w ruchu. Badaniu podlegają w szczególności niższe warstwy sieci, zwłaszcza interfejs radiowy. Idea drive testu polega na analizie połączenia testowego wykonywanego podczas przemieszczania się np. samochodem.\n\nZasady prowadzenia drive testów przez UKE:\n● Jednoczesność pomiarów jakości usług 4 operatorów sieci ruchomych\n● Badanie z punktu widzenia użytkownika – aktywny roaming krajowy, automatyczny wybór sieci\n● Badanie jakości usług głosowych i transmisji danych (dostępu do Internetu)\n● Badania mobile - to - fixed\n● Reprezentatywna próba ujęta w badaniu",
+      "category": "Usługi i ich jakość",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Usługa dostępu do Internetu w sieciach telekomunikacyjnych.",
+      "answer": null,
+      "category": "Usługi i ich jakość",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wymagania dotyczące usług w Internecie oraz sposób ich realizacji. Zapewnianie jakości obsługi (QoS) w sieci Internet.",
+      "answer": "Mechanizmy QoS:\n● Klasyfikacja pakietów –wykrywanie/identyfikacja strumieni danych wewnątrz sieci IP\n● Kontrola ruchu –packet conditioning (Marker/Policer/Shaper) –mechanizm kontrolujący ruch napływający do sieci i nadający znaczniki pakietom\n● Admission Control (AC)–steruje przyjmowaniem strumieni ruchu",
+      "category": "Usługi i ich jakość",
+      "tags": ["SIP"],
+      "source": "tele"
+    },
+    {
+      "question": "Warunki skutecznej realizacji usługi telekomunikacyjnej w sieci niejednorodnej (hybrydowej) – złożonej z fragmentów/obszarów skonstruowanych zgodnie z odmiennymi paradygmatami i/lub odmiennych technologicznie.",
+      "answer": null,
+      "category": "Usługi i ich jakość",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Środki zaradcze w przypadku stwierdzenia niezrealizowania usługi telekomunikacyjnej",
+      "answer": "● zaoferowanie zadośćuczynienia (np. usługi extra)\n● zniżki\n● rerouting\n● zwrot pieniędzy",
+      "category": "Usługi i ich jakość",
+      "tags": ["OST"],
+      "source": "tele"
+    },
+    {
+      "question": "Warianty architektury QoS dla wielousługowej sieci IP ograniczoną do domeny pojedynczego operatora sieci.",
+      "answer": null,
+      "category": "Usługi i ich jakość",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Rozwiązania techniczne służące do realizacji usług głosowych o elastycznych scenariuszach działania, uwzględniające lokalizację, porę dnia, dzień tygodnia i identyfikację użytkownika.",
+      "answer": "W chmurze operacje mogą być automatycznie skalowane stosownie do obserwowanego w danym czasie zapotrzebowania, a operatorzy płacą tylko za to, z czego w danej chwili korzystają.",
+      "category": "Usługi i ich jakość",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Uwarunkowania techniczne świadczenia usług VoIP w sieciach stacjonarnych i sieciach mobilnych.",
+      "answer": null,
+      "category": "Usługi i ich jakość",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Cele i sposób realizacji procesu service fulfilment (dostarczania usług) realizowanego przez system zarządzania realizacją zlecenia klienta.",
+      "answer": "Service fulfilment obejmuje szereg działań w łańcuchu dostaw odpowiedzialnych za gromadzenie i udostępnianie usług abonentom.\nThe supply chain activities in service fulfillment involve the following processes:\n● Service design and cataloging\n● Integrated inventory management\n● Network configuration and capacity assignment\n● Service order entry, decomposition, workflow tracking and fallout resolution\n● Service order activation",
+      "category": "Usługi i ich jakość",
+      "tags": ["ZST"],
+      "source": "tele"
+    },
+    {
+      "question": "Cele i sposób realizacji procesu service assurance (utrzymania usług) realizowanego przez system zarządzania po wykryciu błędu w działaniu sieci",
+      "answer": "Service assurance w telekomunikacji polega na stosowaniu zasad i procesów przez dostawcę usług komunikacyjnych (CSP) w celu zapewnienia, że usługi oferowane w sieciach spełniają wstępnie zdefiniowany poziom jakości usług w celu zapewnienia optymalnego user experience abonenta.\n\nPraktyka service assurance umożliwia dostawcom usług internetowych identyfikację usterek w sieci i terminowe rozwiązywanie tych problemów, aby zminimalizować przestoje usług. Praktyka obejmuje również zasady i procesy proaktywnego wskazywania, diagnozowania i rozwiązywania problemów z obniżeniem jakości usług lub wadliwego działania urządzenia, zanim wpłynie to na abonentów.\n\nSposoby realizacji:\n● Fault and event management\n● Performance management\n● Probe monitoring\n● Quality of service (QoS) management\n● Network and service testing\n● Network traffic management\n● Customer experience management\n● Service level agreement (SLA) monitoring\n● Trouble ticket management",
+      "category": "Usługi i ich jakość",
+      "tags": ["ZST"],
+      "source": "tele"
+    },
+    {
+      "question": "Zdalne (z dowolnej lokalizacji) monitorowanie stanu urządzeń automatyki domowej, oparte na wykorzystaniu chmury obliczeniowej.",
+      "answer": "Idealnym rozwiązaniem byłby LoRaWAN:\n\nLoRaWAN to sieć typu LPWAN (Low Power Wide Area Network) oparta na architekturze gwiazdy. Podstawowym elementem infrastruktury tej sieci jest brama (gateway). Bezprzewodowo komunikuje się z węzłami końcowymi sieci, czyli np. modułami IoT. Z drugiej strony, za pomocą bardziej standardowych protokołów (m.in. Ethernet, Wi-Fi lub 3G) łączy się z serwerami sieciowymi (chmurami).\n\nArchitektura sieci LoRaWAN przypomina pod wieloma względami telefoniczne sieci komórkowe, które również oparte są na siatce rozmieszczonych na stałe w terenie stacji bazowych. Inaczej niż w przypadku GSM, moduły LoRaWAN nie nawiązują jednak połączenia z jedną wybraną stacją bazową. Nadawany przez urządzenie końcowe sygnał trafia do wszystkich stacji w zasięgu transmisji i jest przez nie przetwarzany.\n\nZwiększa to odporność sieci na błędy i awarie spowodowane uszkodzeniem pojedynczego elementu infrastruktury. Eliminację zduplikowanych pakietów wykonuje dopiero serwer sieciowy. Serwer, oprócz filtracji pakietów, zajmuje się również m.in. ustalaniem prędkości transmisji, kontrolą bezpieczeństwa oraz wyborem optymalnych bram do realizacji transmisji \"w dół\" (down-link).\n\nJedną z zalet LoRaWAN jest duży zasięg stacji bazowej - od ok. 15 km w terenach niezabudowanych do 2-5 km w terenach silnie zurbanizowanych. Jedna stacja bazowa może ponadto obsługiwać do 20 tysięcy urządzeń końcowych. Prędkość transmisji danych w sieci może być regulowana w zakresie od 0,3 do 50 kbps.",
+      "category": "Usługi i ich jakość",
+      "tags": ["OBIR"],
+      "source": "tele"
+    },
+    {
+      "question": "Zdalne monitorowanie parametrów pracy układów samochodu osobowego (np. silnik, układ hamulcowy) - podstawowe komponenty i interfejsy systemu.",
+      "answer": "Sensory,\nGateway - Arduino Uno,\nłączność - Arduino GSM Shield,\nprotokół MQTT/CoAP,\nCloud/Server - MQTT Broker/CoAP Server,\nPrezentacja wyników - aplikacja mobilna iOS/Android",
+      "category": "Usługi i ich jakość",
+      "tags": ["OBIR"],
+      "source": "tele"
+    },
+    {
+      "question": "Czy mechanizmy gwarantujące jakość przekazu w sieciach przewodowych są inne niż w sieciach bezprzewodowych?",
+      "answer": "Dla twórców sieci bezprzewodowych WLAN kluczowym zagadnieniem stało się zapewnienie jakości transmisji obok problemów związanych z bezpieczeństwem i mobilnością. Najpopularniejsze z rozwiązań QoS, jak IntServ, DiffServ, czy MPLS, działają niestety w trzeciej warstwie modelu ISO/OSI. Specyfikacja 802.11 obejmuje tylko dwie najniższe warstwy wzorca, a z racji charakterystyki medium transmisyjnego, istniejące tu mechanizmy, nie są wystarczające.",
+      "category": "Usługi i ich jakość",
+      "tags": ["SIP", "SWUS"],
+      "source": "tele"
+    },
+    {
+      "question": "Narzędzie operatora sieci służące weryfikacji zgodności oferowanej szybkości bitową z zawartym kontraktem SLA.",
+      "answer": null,
+      "category": "Usługi i ich jakość",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jak bezpiecznie przesłać informację z Warszawy do Warsaw w stanie Indiana (USA)?",
+      "answer": "TLS (e2e) + szyfrowanie AES, a najlepiej jeszcze w VPNie, stosować inne, własne zabezpieczenia end-to-end. Można też użyć Signal.",
+      "category": "Cyberbezpieczeństwo",
+      "tags": ["BUS"],
+      "source": "tele"
+    },
+    {
+      "question": "Jak pogodzić prywatność (w tym tajność) z wygodą komunikacji tekstowej (SMS/IM) między dwoma osobami używającymi urządzeń mobilnych? Jak zmienia się ten problem gdy komunikacja ma być między kilkoma osobami na raz?",
+      "answer": null,
+      "category": "Cyberbezpieczeństwo",
+      "tags": ["BUS"],
+      "source": "tele"
+    },
+    {
+      "question": "Rodzaje cyberzagrożeń i cyberataków specyficzne dla określonych rodzajów sieci i usług teleinformatycznych.",
+      "answer": "● DDoS (ang. distributed denial of service, rozproszona odmowa usługi) – atak na system komputerowy lub usługę sieciową w celu uniemożliwienia działania poprzez zajęcie wszystkich wolnych zasobów, przeprowadzany równocześnie z wielu komputerów (np. zombie).\n\n● Atak DNS Amplification - odmiana ataku DDoS, polegająca na wysłaniu zapytań do serwerów DNS ze sfałszowanym adresem zwrotnym (spoofing). Najczęściej wykorzystuje się do tego sieć przejętych przez agresora komputerów (botnet). Serwery DNS, w odpowiedzi na dziesiątki lub nawet setki tysięcy zapytań kierowanych z komputerów agresora, wysyłają odpowiedzi na jeden komputer, cel ataku włamywacza, zapychając jego łącze, pamięć i moc obliczeniową.\n\n● SYN flood – jeden z popularnych ataków w sieciach komputerowych. Jego celem jest głównie zablokowanie usług danego serwera (DoS). Do przeprowadzenia ataku wykorzystywany jest protokół TCP. Serwer odpowiada na pakiety SYN atakującego ale nie otrzymuje pakietów ACK. Powoduje to, że zwykły użytkownik nie otrzymuje odpowiedzi na swoje żądanie\n\n● SQL Injection ...",
+      "category": "Cyberbezpieczeństwo",
+      "tags": ["BUS"],
+      "source": "tele"
+    },
+    {
+      "question": "Aspekty techniczne i nietechniczne związane z projektowaniem zabezpieczeń sieci.",
+      "answer": "● Algorithm for Security transformation\n● Secret key generation\n● Distributed and share secret information\n● Protocol for sharing secret information\n● Select appropriate gatekeeper functions to identify users users\n● Implement security controls to ensure only authorised users access designated information or resources",
+      "category": "Cyberbezpieczeństwo",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Dobór algorytmów kryptograficznych w zależności od warstwy modelu OSI.",
+      "answer": "● aplikacji - SSH, Kerberos, PGP, SET…\n● prezentacji - SSL/TLS\n● sieciowa - IP/IPSec\n● łącza danych - LinkSec (MacSec/KeySec)\n● fizyczna - szyfrowanie strumienia bitów",
+      "category": "Cyberbezpieczeństwo",
+      "tags": ["BUS"],
+      "source": "tele"
+    },
+    {
+      "question": "Zabezpieczenie sieci teleinformatycznej a zabezpieczanie pojedynczego urządzenia.",
+      "answer": "NIDS / HIDS - zabezpieczenia sieci takie jak ograniczenie dostępu do niej itd vs zabezpieczenie pojedynczego hosta takie jak AV itd.",
+      "category": "Cyberbezpieczeństwo",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Ograniczenia wykorzystania biometrycznego uwierzytelnienia użytkownika; przeciwdziałanie tym ograniczeniom.",
+      "answer": "● Dezaktualizacja cech fizycznych człowieka wraz z biegiem czasu\n● Za mała/za duża tolerancja zmian",
+      "category": "Cyberbezpieczeństwo",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jak dwóch użytkowników sieci, nie dysponując bezpiecznym kanałem komunikacyjnym, może uzyskać wspólny tajny klucz do szyfrowania/odszyfrowywania danych?",
+      "answer": "Przyda się jakaś kryptografia klucza publicznego. Alicja wysyła swój klucz publiczny do Boba, Bob szyfruje nim wiadomość, a Alicja odszyfrowuje swoim kluczem prywatnym. Aby zapobiec atakom m-i-m, można zastosować Protokół D-H z uwierzytelnianiem stron.",
+      "category": "Cyberbezpieczeństwo",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "W jaki sposób można zagwarantować autentyczność dokumentu elektronicznego?",
+      "answer": "- bezpieczne środowisko:\n- karta z mikroprocesorem,\n- czytnik karty,\n- oprogramowanie;\n- certyfikat kwalifikowany (zapisany na karcie)\n- wystawca podpisu wpisany do rejestru uprawnionych podmiotów.\n\nZgodnie z prawem, bezpieczny podpis elektroniczny to podpis elektroniczny, który:\n● jest przyporządkowany wyłącznie do osoby składającej ten podpis,\n● jest sporządzany za pomocą podlegających wyłącznej kontroli osoby składającej podpis elektroniczny bezpiecznych urządzeń służących do składania podpisu elektronicznego i danych służących do składania podpisu elektronicznego,\n● jest powiązany z danymi, do których został dołączony, w taki sposób, że jakakolwiek późniejsza zmiana tych danych jest rozpoznawalna.\n\nWykorzystanie certyfikatów:\n• Wykorzystanie certyfikatów w uwierzytelnieniu jednostronnym i dwustronnym jest wskazane, gdy wymagany jest duży poziom bezpieczeństwa.\n• Certyfikat jest potwierdzeniem tożsamości wydanym przez wystawcę certyfikatu.\n• Certyfikat wiąże tożsamość podmiotu z jego kluczem prywatnym.\n• Fakt ten jest potwierdzony przez trzecią, zaufana stronę.\n• Tworzenie zaufania przenosi się z poziomu relacji podmiot-przedmiot na poziom podmiot-strona zaufania.\n\nUwierzytelnienie z certyfikatem:\n• Użytkownik generuje liczbę losową, podpisuje ją i wraz z certyfikatem przesyła do systemu informacyjnego.\n• System sprawdza zgodność przesłanej liczby i jej podpisu kluczem publicznym użytkownika.\n• Klucz prywatny odgrywa w tym przypadku rolę hasła uwierzytelniającego.\n• Taki system jest podatny na atak powtórzeniowy.\n• Zabezpieczeniem może tu być zastosowanie znacznika czasowego (wymagana synchronizacja zegarów).",
+      "category": "Cyberbezpieczeństwo",
+      "tags": ["BUS"],
+      "source": "tele"
+    },
+    {
+      "question": "Przetwarzanie sygnałów w telefonii komórkowej.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Algorytmy cyfrowego przetwarzania sygnałów w telekomunikacji.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Skalowalność systemów i sieci telekomunikacyjnej.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Optymalizacja ciągła i dyskretna, przykłady zastosowania w projektowaniu urządzeń/systemów/procesów w telekomunikacji.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Porównanie różnych sposobów implementacji algorytmów przetwarzania sygnałów w telekomunikacji.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Przykłady wykorzystania systemów algebraicznych do opisu urządzeń/systemów/procesów w telekomunikacji.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kierunki rozwoju infrastruktury technicznej wykorzystywanej do świadczenia usług telekomunikacyjnych.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Zapewnienie jakości urządzeń telekomunikacyjnych.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kierunki ewolucji sieci stacjonarnej i sieci komórkowej.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Nowe osiągnięcia w elektronice i informatyce - wpływ na kierunki rozwoju usług telekomunikacyjnym.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Realizacja algorytmów przetwarzania sygnałów - rozwiązania sprzętowe, programowe, mieszane.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Miary oceny jakości oprogramowania.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Telefon komórkowy - wykorzystane algorytmy przetwarzania sygnałów i ich realizacja.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jakie aspekty należy uwzględnić przy projektowaniu urządzeń telekomunikacyjnych.",
+      "answer": "Aspekty funkcjonalne - w tym zapewnienia niezawodności urządzeń czy bezpieczeństwa komunikacyjnego, wykorzystania szyfrowań w połączeniach itp. Aspekt biznesowy (tania produkcja) i wizualny (wygląd, intuicyjność urządzeń). Należy również wspomnieć o aspekcie prawnym, że istnieją ograniczenia i restrykcje (np. stawianie stacji bazowych BTS czy siłę nadajników). Aspekt etyczny.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Techniczne i nietechniczne ograniczenia związane z Internetem",
+      "answer": "Z technicznych: ograniczenia związane z przestrzenią adresową (ipv4 -> ipv6), przeniesienie logiki na brzeg sieci, żeby poprawić skalowalność (routery szkieletowe nie muszą \"myśleć\") i ograniczenia przepustowości związane z infrastrukturą.\n\nZ nietechnicznych: prawne i społeczne. Cyberbezpieczeństwo (i norm prawnych z nim związanych). Problemy w relacjach/komunikacji między ludźmi.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody zapewnienia wiarygodności/bezpieczeństwa w urządzeniach i systemach telekomunikacyjnych.",
+      "answer": "Wiarygodność - jak chcę wykonać daną operację jako użytkownik to mam pewność, że zostanie ona zrealizowana. Przewidywanie większego natężenia ruchu (np. Sylwester) i robienie np. kilku łączy, które normalnie nie są obciążone w 100% i dzięki temu w Sylwestra mogą obsłużyć więcej ruchu albo w przypadku awarii jednego z nich pozostałe przejmą ruch, który przez nie szedł.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Nietechniczne aspekty projektowania układów/sprzętu/sieci telekomunikacyjnych.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Problem ostatniej mili. Metody dostępu.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Testowanie systemów wbudowanych.",
+      "answer": "Praktycznie to samo co testowanie hardwarem, należało wspomnieć o różnych metodach symulacji układów.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co się stanie z komunikacją, jak będzie silna burza elektromagnetyczna.",
+      "answer": "Problemy z komunikacją bezprzewodową - z tym można poradzić byłoby sobie stosując odpowiednie filtry. Nie wpłynie to na komunikację światłowodową. Przy bardzo długich liniach wytworzy się pole indukcyjne. Linie mogą ulec spaleniu, ale bardziej chodziło o to, że inne komponenty jak nadajniki ulegną uszkodzeniu. Przykład: lata 1800 oraz lata 90 i Kanada.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Zakładając, że przeniósł się Pan do Średniowiecza, co by pan zrobił, żeby możliwa była komunikacja na odległość (żeby ją usprawnić).",
+      "answer": "Wtedy były już kable miedziane, więc można by stworzyć baterie z jabłka i zrobić na przykład telegraf.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wszystko o kodowaniu.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Ma pan czarną skrzynkę, jak sprawdzić czy to jest system liniowy?",
+      "answer": "System liniowy, zasada superpozycji. Generator sinusoidy na wejście, analizator widma na wyjście. Liniowy będzie miał 1 prążek, nieliniowy +harmoniczne.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Pytanie o pojemność baterii w telefonie i bodajże takie, że mamy sygnał analogowy i filtr cyfrowy i co mam z tym zrobić?",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wszystko o modulacjach.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co to jest układ liniowy i nieliniowy, rodzaje modulacji, która modulacja jest liniowa która nieliniowa",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Porównać cyfrowe układy synchroniczne i asynchroniczne, chciał usłyszeć wady zalety, które szybsze, które lepsze itd",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Zastanowić się, jak miałaby wyglądać transmisja bezprzewodowa z wykorzystaniem pasma widzialnego.",
+      "answer": "Np. konieczna widoczność nadajnika i odbiornika, nieprzenikalność przez przeszkody terenowe, etc.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Sposoby i przykłady na usprawnienie komunikacji (np. przewodowej).",
+      "answer": "Modulacje, kodowanie, kompresja.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kompresja obrazów - jak dzielimy, gdzie następuje strata, co wykorzystujemy w kompresji stratnej, co jeszcze możemy wykorzystać przy kompresji sekwencji obrazów",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Realizacja programowa vs cyfrowa.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Realizacja algorytmów software i hardware. Kiedy co lepiej.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Problemy w zapewnieniu usług i sposoby ich rozwiązania.",
+      "answer": "Rzeczy typu że koparka nam przetnie światłowód - trzeba projektować tak sieć żeby była hierarchiczna i redundantna - jak jedno łącze padnie to mamy np inną ścieżkę. Ważne żeby nie było tak że uszkodzenie jednego elementu powoduje całkowitą degradację sieci. Może też po prostu zabraknąć zasobów np szczelin w GSM - trzeba przewidywać ilość userów przy projektowaniu sieci.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Rodzaje medium transmisyjnego. Padły pytania o szybkości różnych mediów.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Realizacja sprzętowa i programowa",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Komutacja pakietów",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kodowanie stratne na przykładzie audio i video oraz kodowanie bezstratne (też przykłady).",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wykorzystanie urządzeń mobilnych przy autoryzacji logowania do serwisów.",
+      "answer": "Tokeny wysyłane wiadomościami SMS albo generowane w dedykowanych aplikacjach.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Omów metody uwierzytelnienia w usługach bankowych.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Omów jakie są zabezpieczenia bankowości elektronicznej.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wprowadzamy usługę www w banku, uporządkować co jest najważniejsze: bezpieczeństwo, prostota (chodziło o UI), koszty.",
+      "answer": "Poprawna kolejność to: bezpieczeństwo, prostota, koszty.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Określić poziom istotności trzech rzeczy – cyberbezpieczeństwo, koszty i prostota, w przypadku realizacji platformy związanej z e-urzędem.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody lokalizacji alternatywne do GPS",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kodowanie nadmiarowe - omówienie, przykład zastosowania",
+      "answer": "Kodowanie przy pomocy większej ilości bitów niż jest potrzebne dla przesłania informacji. Pozwala m. in. na wykrywanie i poprawianie błędów. Może zostać wykorzystane np. w usługach streamingowych.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Modulacje cyfrowe (ogólne pytanie).",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody zwielokrotnienia.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Media transmisyjne - dopytywał jak zmienia się tłumienie w mediach przewodowych wraz ze wzrostem częstotliwości.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Porównanie mediów telekomunikacyjnych (przestrzeń, miedź, światłowód) - wady i zalety.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody zwielokrotnienia w tele.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Rodzaje wielodostępu w telekomunikacji plus ich krótka charakterystyka.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kodowanie (Wszystko co się wie. Trzeba powiedzieć że jest np. pcm czy mp3 w audio, jpeg w foto, mpeg w video. Co to jest stratne i bezstratne. Co to jest nadmiarowe).",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jakie rodzaje zakłóceń i szumów występują w kanałach telekomunikacyjnych (kanały radiowe, światłowody i elektryczne) - zagadnienia dr Perlickiego.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Modulacje wielowartościowe. Kiedy stosować wielowartościowe a kiedy nie.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Dyspersja światłowodowa - co to, jakie są rodzaje i sposoby jej kompensowania.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kompresja stratna i bezstratna + przykłady użycia np. stratna - obraz, dźwięk; bezstratna-dane spakowane w zipie + przykładowy algorytm kompresji bezstratnej np.Huffmana.",
+      "answer": "Kompresja stratna traci informację, np PCM w kodowaniu dźwięku. MPEG (Moving Picture Experts Group) do video. Kwantyzacja wykorzystuje DCT (Discrete Cosine Transform), na tym etapie następuje usunięcie informacji nadmiarowej. Huffman ostatni etap, już po usunięciu informacji nadmiarowej, dlatego jest bezstratny w MPEG, w JPG.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Etapy przetwarzania analogowo-cyfrowego sygnałów.",
+      "answer": "Trzy etapy: Próbkowanie, Kwantowanie, Kodowanie.\n\nPróbkowanie - bierzesz sygnał i sprawdzasz jego wartość. Częstotliwość próbkowania sygnału jest określona warunkiem Nyquista, który mówi, że powinna być ona co najmniej 2-krotnie większa od maks. częst. widma sygnału; W wyniku próbkowania sygnału analogowego otrzymuje się sygnał dyskretny w czasie, w postaci ciągu próbek o wartościach odpowiadających wartościom sygnału w chwilach pobierania próbek.\n\nKwantowanie - polega na podzieleniu ciągłego zbioru wartości sygnału na skończoną liczbę sąsiadujących ze sobą przedziałów i ustalaniu poziomów kwantowania. Operacja kwantowania prowadzi więc zawsze do straty pewnej liczby informacji zawartej w sygnale analogowym. Mamy różne skale np. logarytmiczna.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Zasada działania modulacji impulsowo-kodowej (PCM).",
+      "answer": "PCM (Pulse Code Modulation) jest to najprostsza technika kodowania stratnego. Właściwie polega na próbkowaniu i kwantyzacji. Jego stratność wynika z kwantyzacji podczas, której rzeczywisty sygnał reprezentowany jest na skończonej liczbie bitów (dokładnie 8b na próbkę - 256 wartości kwantyzacji). Ma zastosowanie np. w telefonii cyfrowej.\n\nPCM stosuje się do kodowania mowy w przewodowej telefonii cyfrowej. Podstawy kanał transmisyjny ma 64 kb/s (jbc. 8 * 8). Widmo sygnału mowy jest ograniczone do 4kHz, próbkujemy z częstotliwością 8 kHz (Twierdzenie o próbkowaniu, twierdzenie Nyquista(częstotliwość Nyquista)–Shannona). Kwantyzator dysponuje 256 poziomami logicznymi zapisanymi na 8 bitach. Dochodzimy do 8 * 8 -> log2(256) bitów * 8 kHz = 8 b * 8 kHz = 64 kb/s.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co to jest szum kwantyzacji?",
+      "answer": "Szum - błąd wprowadzony w czasie kompresji sygnału. Dla video jakość kodeka określa PSNR (Peak Signal-to-Noise Ratio) = sygnał oryginalny / szum kwantyzacji. Przyjęta akceptowalna wartość to 30 dB. Subiektywne sprawdzenie czy nie przegięliśmy z kompresją to MOS (Mean Opinion Source) oceny 1 - 5 (złe - dobre) min 15 osób.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Rodzaje modulacji cyfrowych.",
+      "answer": "Terminem modulacja określa się proces zmiany parametrów sygnału przez inny sygnał. Kluczowanie amplitudy ASK, częstotliwości FSK, fazy PSK oraz ich mieszanki.\n\nPrzy wyborze modulacji kierujemy się: BER (Bit Error Rate), SNR= Eb/N0 moc sygnału/ moc zakłóceń. Dążymy do jak najlepszej efektywności widmowej (gamma), Γ = Rb/B = log2(M)/BT, gdzie Rb to szybkość transmisji [bit/s], B - szerokość pasma [Hz], T - odstęp jednostkowy modulacji [s], M wartościowość modulacji.\n\nModulacje binarne proste - przybiera jedną z dwóch możliwości, aby reprezentować binarne 0 lub 1.\n\nModulacje wielowartościowe - wartościowość M = 2N, gdzie N to liczba bitów na element sygnału. Bardziej efektywne wykorzystanie pasma, Γ rośnie. Jednak nie możemy zwiększać wielowartościowość w nieskończoność, bo pograsz się odporność na szum i zakłócenia.\n\nPrzykład: BSK, mieszanki to QPSK (Quadradrature PSK, 4 - PSK) oraz 16 QAM",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kodowanie mowy.",
+      "answer": "Mowę koduje się stratnie. Istnieje różne techniki, które różnie kodery, które różnią się od siebie założeniami o redundancji oraz nieistotność. Dlatego mają różne złożoności pamięciowe oraz obliczeniowe. Każdy z nich zawiera blok kwantyzatora, który powoduje nieodwracalną utratę informacji. Przykład: PCM (Pulse Code Modulation)\n\nMowa dźwięczna i bezdźwięczna. Krtań człowieka pracuje w różnych trybach. Mowa dźwięczna jest wtedy jak powietrze przeciska się przez struny głosowe i wprawia je w drgania. Sygnał mowy jest wtedy charakteryzuje się pseudookresowością. Bezdźwięczne nie drgają.\n\nQuasi stacjonarność mowy - sygnał (mowa) jest przedziałami (w przybliżeniu) stacjonarna. Te przedziały da się opisać jednym zestawem parametrów, w efekcie czego dostajemy efektywną kompresję.\n\nWystępowanie ciszy w sygnale mowy. Zwykle jedna osoba mówi, a druga słucha. Osoba czasami zastanawia się i robi przerwy. Krótkie przerwy występują również pośrodku wyrazów. Aktywność głosowa podczas rozmowy telefonicznej jest nierzadko <40%.\n\nDuża dynamika sygnału mowy występują pomiędzy najcichszymi fragmentami (bezdźwięczne fonemy szczelninowe [f]), a nagłośniejsze to samogłoski. Jest to problem przy doborze skali dlatego stosuje się kwantyzację adaptacyjną lub logarytmiczna.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wpływ charakterystyk mediów transmisyjnych na zasięg, jakość i szybkość transmisji.",
+      "answer": "Zasięg, SNR spada z odległością <- tłumienie wolnej przestrzeni. Jakość, potrzebujemy do odtworzenia wiadomości minimalnego SNR, BER.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Komutacja kanałów i pakietów",
+      "answer": "Komutacja kanałów jest na poziomie całych strumieni danych np. GSM. Komutacja pakietów odbywa się na poziomie indywidualnych pakietów np. TCP/IP, VoIP.\n\nFazy połączenia:\n● faza – ustanowienie połączenia\n● faza – transfer danych\n● faza – rozłączenie połączenia",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wszystko co się wie o modulacjach (praktycznie tylko wymienić podstawowe modulacje, binarne, wielowartościowe + pytanie co oznacza litera \"D\" w modulacjach DQPSK)",
+      "answer": "DQPSK (ang. Differential Quaternary Phase Shift Keying) – różnicowa kwadraturowa modulacja z kluczowaniem fazy. Różnicowy system kluczowania z przesuwem fazy, może być uważany za niekoherentną wersję systemu QPSK. Jego stosowanie eliminuje konieczność dysponowania koherentnym sygnałem odniesienia w odbiorniku (analogicznie jak w przypadku DPSK). Dla przesłania symbolu \"00\" przesuwa się fazę bieżącego sygnału o 90 stopni, i tak dla każdego kolejnego symbolu binarnego.\n\nJest jeszcze zagadnienie kodów transmisyjnych: Difazowe dwie wartości 0 lub 1 dla +V, -V lub -V, +V; przykładem jest bifazowy (Manchester) stosowany w sieciach LAN.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Modulacje cyfrowe. Dodatkowo, wielowartościowość - co to jest i co zmienia, jak zmniejszyć czas trwania jednego symbolu.",
+      "answer": "W miarę jak rośnie prędkość przesyłanych danych (zwiększyć przepływność binarną Rb= 1/Tb = RMlog2(M), gdzie RM = 1/ T <- zwiększamy RM, maleje T symbolu), a tym samym skraca się czas trwania pojedynczego symbolu, konstrukcja układu korekcyjnego staje się bardzo skomplikowana. Limitem są interferencje międzysymbolowe (ISI)",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "MQTT",
+      "answer": "MQ Telemetry Transport (MQTT) – oparty o wzorzec publikacja/subskrypcja, prosty, lekki protokół transmisji danych. Przeznaczony jest do transmisji dla urządzeń niewymagających dużej przepustowości. Poprzez ograniczenie prędkości transmisji, protokół zapewnia większą niezawodność. Protokół ten idealnie sprawdza się przy połączeniach maszyna-maszyna, w internecie rzeczy (IoT), w urządzeniach mobilnych, oraz tam, gdzie wymagana jest oszczędność przepustowości, oraz energii.\n\nBroker pełni rolę serwera, z którym łączą się klienci, aby za jego pośrednictwem publikować informacje. Każdy z klientów łączy się z brokerem, a następnie subskrybuje dany temat/tematy, może również publikować informacje w danym temacie. Kiedy klient opublikuje jakieś informacje, każdy klient, który subskrybuje ten sam temat, otrzyma tę informację. Tematy nie muszą być wcześniej tworzone oraz mogą mieć dowolną nazwę.\n\nKlienci łącząc się z brokerem MQTT używają kilku funkcji do zarządzania transmisją:\n● Connect – ustanawia połączenie z brokerem.\n● Subscribe – subskrybuje (nasłuchuje) zadany temat na brokerze\n● Publish – publikuje (wysyła) informację na podany temat, poprzez broker, do wszystkich klientów subskrybujących dany temat.\n● Unsubscribe – przestaje subskrybować dany temat.\n● Disconnect – zamyka połączenie z brokerem.\n\nZ protokołu MQTT korzysta m.in. Facebook Messenger. Dzięki zastosowaniu tego protokołu w łatwy sposób możemy przenosić się podczas rozmowy z jednego urządzenia na drugie i kontynuować konwersację.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Testowanie systemu cyfrowego.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Różnice między kodem syntezowalnym i niesyntezowalnym.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Podstawowe cechy układów programowalnych.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Różnice między językami opisu sprzętu a językami obliczeń algorytmicznych.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Standard z językami opisu sprzętu. Bez słowa testbench nie zaliczy",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Testowanie sprzętu i testowanie oprogramowania.",
+      "answer": "Testowanie oprogramowania a sprzętu - czym się różni? Software to testy funkcyjne, np. unit testing. W sprzęcie się testuje pobór energii, awaryjność, działanie w różnych trudnych warunkach atmosferycznych itd.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "O pan tak technicznie tutaj mówi, ale taki kowalski nic z tego nie zrozumie. co taki kolwaski zobaczy w ofercie jak zobaczy np orange ... język opisu sprzętu HDL, co mozna tym opisać, jaka jest przewaga nad innymi językami programowania.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Różnice w implementacji programowej i sprzętowej algorytmu. Na jakiej podstawie dokonuje się wyboru sposobu implementacji. Jakie są wady i zalety każdego z rozwiązań oraz czy stworzony przeze mnie program można by było zrealizować w sprzęcie.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co to jest VHDL, do czego służy. Dopytywał też o testbench.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Język VHDL. VHDL behawioralny vs funkcjonalny.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "System cyfrowy posiada pewien zbiór cech. Na które i w jaki sposób można wpływać w procesie projektowania albo już w czasie użytkowania?",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "W jakim celu tworzy się raporty w trakcie tworzenia systemu teleinformatycznego?",
+      "answer": "Informację o tym, żeby osoba czytająca raport była w stanie odtworzyć twój tok myślenia, informacje prawne, o kosztach i o (nie)udanych próbach jego realizacji.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Podział mediów transmisyjnych, podać zasięgi i tłumienności (konkretne wartości lub rzędy wielkości). Dopytka o światłowód, do czego służy, czym się charakteryzuje etc. Poszeregować media transmisyjne od najbardziej podatnych na zakłócenia, czyli od bezprzewodowych do światłowodu.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wszystko o PCM, Siuzdak dopytywał o wszystkie szczegóły ile bitów na próbkę jakie szczeliny czasowe, wszystko co i jak działa. Siuzdak dorzucił tutaj również swoje 3 grosze i dopytywał o kompresję w audio na przykładzie mp3.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wady i zalety transmisji w wolnej przestrzeni.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kompresja stratna na przykładzie sygnału audio (podałem przykład MP3).",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Charakterystyka linii długiej w transmisji przewodowej (coś tego typu)",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Szyfrowanie symetryczne i asymetryczne - porównanie. Dodatkowo pytanie o komputery kwantowe, jak sobie radzą z obydwoma (symetryczne jest dość odporne, a asymetryczne nie). Podać, na jaki atak jest podatne szyfrowanie symetryczne.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Różnice pomiędzy algorytmem a protokołem + kilka pytań o podpis cyfrowy. Czy RSA to algorytm czy protokół?",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Transmisja bezprzewodowa, problemy i jak można im zaradzić.",
+      "answer": "Generalnie to można powiedzieć o wszystkim co przyjdzie na myśl, że skoro wielu użytkowników to trzeba organizować jakiś wielodostęp, że zakłócenia, w paśmie licencjonowanym mogą zakłócać inni operatorzy, w paśmie nielicencjonowanym sprzęty domowe itp.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wady i zalety transmisji bezprzewodowej - z naciskiem na wady oraz zakłócenia.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wymienić metody wielodostępu i je krótko omówić (tdma, fdma, cdma).",
+      "answer": "SDM, FDM, CDM, TDM.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Sieci dostępowe bezprzewodowe - wymienić opisać.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Modulacje cyfrowe. Wystarczyło powiedzieć o kluczowaniu amplitudy, fazy, częstotliwości. Miara jakości modulacji: BER w stosunku do SNR dla danej przepływności.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wyjaśnij pojęcie 'ostatniej mili' w telekomunikacji.",
+      "answer": "Chodziło o wymienienie sieci dostępowych: przewodowych i bezprzewodowych",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Podstawy routingu.",
+      "answer": "Słowa klucz stan łącza, wektor odległości, IGP, EGP, OSPF, BGP.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wyjaśnić routing ospf.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Rodzaje kodowania w telekomunikacji.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Sterowanie ruchem w sieciach telekomunikacyjnych.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jak zaprojektowałbyś idealny routing w IP.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody routingu w Internecie.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Zasady routingu w IP.",
+      "answer": "Statyczny, dynamiczny, hop-by-hop, source routing, wewnątrz domenowy, międzydomenowy, link-state, distance-vector.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Protokół TCP (W protokole TCP dr Bąk zadawał pytania odnośnie mechanizmu zapobiegania przeciążeniom).",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody ograniczania i sterowania przepływnością w TCP. Szczegółowo o algorytmach i sposobach implementacji.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Congestion control w TCP. opisalam dosc dokladnie Slow Start, Congestion Avoidance, zmiany w sstresh po retransmisji spowodowanej RTO i co sie stanie podczas Fast Retransmit. Wystarczylo, ale dopytywal o szczegoly.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "TCP vs UDP.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Porównać architektury QoS.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Architektura DiffServ.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "QoS w IP + wymagania na różne rodzaje ruchu z przykładami konkretnych usług.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Sterowanie przepływem w TCP.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Linkstate vs distance vector",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Zasada działania protokołu TCP.",
+      "answer": "Jest to protokół zorientowany połączeniowo, który zapewnia mechanizmy zapewniające, że przesyłane dane dotrą, że stanie się to w odpowiedniej kolejności, oraz że do pewnego stopnia zapewnia ich integralność. Zawiera mechanizmy zapobiegające przeciążeniu łącza.\n\nZasadę działania można omówić przez przedstawienie faz slow start i congestion avoidance, co się dzieje w momencie utraty segmentu. Algorytmy fast retransmit i fast recovery. Fast recovery działa w oparciu o fast retransmit. Po zakończeniu jest przejście do fazy congestion avoidance. W fazie fast recovery następuje szybka retransmisja utraconych segmentów dopóki nie zostaną one potwierdzone.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Podział routingu pod kątem proaktywny i reaktywny",
+      "answer": "Sieci sensorów używają reaktywnego, aby nie marnować zasobów (baterii). Nie ma potrzeby ciągle wymieniać informacji o trasach, ale tylko wtedy jak chcemy coś wysłać",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Nie pamiętam dokładnie pytania, ale coś typu jak zapewnić usługi telekomunikacyjne w budynku, na przykładzie dajmy na to Elki.",
+      "answer": "Ogólnie chodziło im o opisanie, że np. idziemy z miasta ze światłowodem do centralki w budynku (a czemu światłowód?), potem skrętką po budynku do komputerów w laboratoriach i Access Pointów (a jakie i dlaczego możemy mieć zakłócenia?) plus potem bezprzewodowo do laptopów studenckich. Co jakiś czas pytanie dodatkowe o wykorzystane technologie (powiedziałem, że przy skrętce dałbym Gigabit Ethernet, a bezprzewodówkę na 802.11n lub ac) oraz przykładowe przepustowości (światłowód: setki Gbit /s, skrętka Gigabit Eth do 1 Gbit/s itp.)",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jak zwiększać przepływność danych?",
+      "answer": "Twierdzenie Shannona, kodowanie nadmiarowe, modulacja wielowartościowa, zwielokrotnienie.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Opisać technikę MPEG.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wymienić i omówić rodzaje modulacji, wraz z modulacjami mieszanymi. Podczas rozmowy, po omówieniu dwuwartościowych, dopytał się jak działają modulacje wielowartościowe i po co się je stosuje, a także jakie są ich ograniczenia.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wielodrogowość: co to, jakie rozwiązania (MIMO, Rake, itd.).",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Internet w telefonii komórkowej.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Techniki pozwalające na zwiększanie przepływności w kanale radiowym (RAKE, MIMO, modulacje, OFDM, itd.).",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wymienić i opisać media transmisyjne: - use case: nadajnik transmituje sygnał do odbiornika na pustyni, jakie efekty niekorzystne/korzystne będą zachodziły, a jakie nie; - od jakich parametrów i w jaki sposób zależy maksymalna przepływność kanału w rzeczywistym torze transmisyjnym; - po co stosuje się modulacje wielowartościowe.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Media transmisyjne wykorzystywane w sieciach operatorskich (światłowód, powietrze, skrętka, para miedziana - gdzie używane, jakie przepływności).",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "OFDM: co to i gdzie używane.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Rodzaje mediów transmisyjnych, kiedy jakie wybieramy (podano przykład naszego wydziału i jak rozplanować sieć, od szkieletowej po Ethernet aż do Access Pointów, wady zalety każdego - skrętka Eth, bezprzewodówka etc).",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Multimedia w I sieciach IP. Protokoły, kodeki, wszystko co się wie.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Różnica pomiędzy TCP i UDP.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Omówić media transmisyjne. Pytanie zadał Jakubiak, a Kula dopytywał.",
+      "answer": "Na początku omówiłem podstawowy podział na bezprzewodowe i przewodowe (które się dzielą na światłowodowe, współosiowe (koncentryk) oraz para miedziana (np. skrętka).",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Potem pytanie Kuli było aby opowiedzieć o wadach i zaletach transmisji bezprzewodowej.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co ma większy zasięg: sygnał radiowy czy sygnał optyczny w światłowodzie.",
+      "answer": "Odpowiedź jest, że w światłowodzie, ale oba mogą mieć bardzo duże porównywalne zasięgi, tylko w przypadku fal długich (zasięg do kilku tys. kilometrów), ale przepływności w światłowodzie są rzędy wielkości większe.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Następnie kolejne pytanie od Kuli aby porównać transmisje w skrętce z transmisją w światłowodzie, czyli zasięg, przepływności oraz tłumienie (w skrętce kilkanaście dB/km a w światłowodzie w trzecim oknie 0,2dB/km).",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "A na koniec pytanie czy dyspersja występuje też w kablu miedzianym (tak występuje).",
+      "answer": "Tak występuje.",
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jakie parametry sygnału umożliwiają jego efektywną kompresję?",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody synchronizacji systemów w telekomunikacji. Metody dystrybucji sygnały czasu i zegara.",
+      "answer": null,
+      "category": "Pytania zebrane z elka.mine",
+      "tags": [],
+      "source": "tele"
+    }
+  ]
+}

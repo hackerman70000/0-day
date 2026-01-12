@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "question": "Analiza widmowa - zastosowania w projektowaniu urządzeń i systemów telekomunikacyjnych.",
+      "answer": "http://wikidyd.iem.pw.edu.pl/attachments/LAPPD(2f)Cw2/c2_aws_instr.pdf",
+      "category": "Zagadnienia podstawowe",
+      "tags": ["CYPS"],
+      "source": "tele"
+    },
+    {
+      "question": "Przetwarzanie sygnałów w smartfonie.",
+      "answer": "Smartphone antenna design (or cellular antenna design, mobile phone antenna design, etc) is reasonably complicated. There are carrier requirements (from the cell plan carriers like AT&T, Orange, China Mobile, etc), and regulatory requirements (from the FCC for instance). In addition, there are multiple antennas on each phone: Primary cellular antenna (Transmit and Receive), Diversity cellular antenna (Receive Only), GPS antenna (Receive Only), WiFi antenna (Transmit and Receive), NFC antenna. http://www.antenna-theory.com/design/cellantenna.php",
+      "category": "Zagadnienia podstawowe",
+      "tags": ["PR", "CYPS"],
+      "source": "tele"
+    },
+    {
+      "question": "Przesyłanie sygnałów audio.",
+      "answer": "https://en.m.wikipedia.org/wiki/Digital_audio",
+      "category": "Zagadnienia podstawowe",
+      "tags": ["PTC"],
+      "source": "tele"
+    },
+    {
+      "question": "Kompresja stratna i bezstratna. Cechy sygnału sprzyjające kompresji.",
+      "answer": "Kompresja dzieli się na bezstratną – w której z postaci skompresowanej można odzyskać identyczną postać pierwotną oraz stratną – w której takie odzyskanie jest niemożliwe, jednak główne właściwości zostają zachowane. Zwykle kompresja bezstratna pozwala przeciętnie w np. w jednym bajcie danych skompresowanych zapisać więcej niż 1 bajt danych wyjściowych. Możliwe do zastosowanie metody to m.in. dlatego że: można np. oznaczać obszary ciszy i zapisywać je oszczędniej niż w 16 bitach na kanał i na jedną próbkę sygnału (w końcu większość rozpiętości przedziału od 0 do 32 768 dla cichych dźwięków się 'marnuje'), dla muzyki w której różnice między kanałami stereo są nieznaczne można zapisywać dokładnie zsumowany sygnał (mono), a różnice (które będą niewielkie) kodować oszczędniejszym sposobem. i inne, jakie tylko wymyślą mądrzy naukowcy… http://www.fizykon.org/poradniki/audio_teksty/audio_kompresja.htm",
+      "category": "Zagadnienia podstawowe",
+      "tags": ["PTC"],
+      "source": "tele"
+    },
+    {
+      "question": "Co ogranicza (subiektywną, obiektywną...) jakość kompresji obrazu/dźwięku/multimediów i jak przeciwdziałać tym ograniczeniom?",
+      "answer": "Kompresja stratna wykorzystuje kilka uzupełniających się efektów i technik: po pierwsze - ten typ kompresji może wykorzystać prawie wszystkie metody kompresji bezstratnej, po drugie - ponieważ ludzki narząd słuchu nie jest stuprocentowo dokładny, to wiele dźwięków jest przezeń 'gubionych' i można ich po prostu nie zapisywać, oszczędzając przy tym pasmo pamięci. Ta druga metoda - wykorzystanie niedokładności słuchu jest właśnie kluczem do wydajności kompresji stratnej. W jej ramach sygnał dźwiękowy jest analizowany pod kątem owych niedostrzeganych słuchem elementów - np. maskowanie dźwięków cichych przez głośne, lub maskowanie gorzej słyszalnych dźwięków (patrz wykres czułości słuchu). Dzięki kompresji stratnej daje się (bez wyraźnego pogorszenia jakości dźwięku) upakować dane audio 10-cio, a nawet 20-to krotnie. W rezultacie typowe nagranie zajmuje nie kilkadziesiąt, a kilka megabajtów pamięci.",
+      "category": "Zagadnienia podstawowe",
+      "tags": ["PR"],
+      "source": "tele"
+    },
+    {
+      "question": "Skalowalność systemów i sieci telekomunikacyjnych.",
+      "answer": "Obecnie najczęściej stosuje się dwie topologie: komórkową oraz architekturę z koordynacją dostępu. Topologia komórkowa: Większość wdrożeń skalowalnego WLAN ma charakter topologii komórkowej. Punkty dostępowe pracujące na tym samym kanale muszą zostać odseparowane, żeby uniknąć interferencji. Architektura komórkowa ma wiele wad: opóźnienia przy przełączaniu między punktami dostępowymi działającymi na różnych kanałach, kolizje czy retransmisje. Punkty dostępowe pracują niezależnie, bez naruszania stref sąsiadów w ramach bezprzewodowego dostępu. Kontroler bezprzewodowy w tych systemach łączy wszystkie punkty dostępowe i ma szeroki zakres monitorowania parametrów ich pracy. Głównym jego zadaniem jest konfiguracja kanału radiowego oraz mocy nadawania punktu dostępowego. Architektura z koordynacją dostępu: Alternatywą dla komórkowej topologii jest architektura z koordynacją dostępu. Tutaj cała sieć jest kontrolowana przez centralny przełącznik/kontroler. W przypadku niewielkich wdrożeń, wszystkie punkty dostępowe wykorzystują ten sam kanał radiowy, który pokrywa dany teren. Kontroler realizuje trochę więcej funkcji niż zarządzanie zasobami radiowymi i bezpieczeństwo - koordynuje także dostęp przez bezprzewodowe urządzenia oraz dostęp klientów. https://www.computerworld.pl/news/WLAN-wyzwanie-dla-skalowalnosci,347138.html",
+      "category": "Zagadnienia podstawowe",
+      "tags": ["ZST"],
+      "source": "tele"
+    },
+    {
+      "question": "Kierunki rozwoju systemów i sieci telekomunikacyjnych.",
+      "answer": "5G, SDN, IoT, Błądzenie w chmurach",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Źródło ograniczenia pasma kanału telekomunikacyjnych w transmisji radiowej, przewodowej, światłowodowej.",
+      "answer": "Przepustowość, pojemność kanału – w telekomunikacji i informatyce oznacza rzeczywistą szerokość pasma zmierzoną o określonej porze dnia przy użyciu określonych tras sieciowych i podczas transmisji siecią określonych zbiorów danych. Przepływność – ilość informacji (danych) transmitowana w jednostce czasu poprzez kanał komunikacyjny. Źródła ograniczeń: pasmo nie jest nieskończone (all @ OST <3), Prawo Shannona, światłowody - tłumienie, straty materiałowe, falowodowe, mikro/makrozgięcia, dyspersja. Do niepożądanych zjawisk występujących w mediach transmisyjnych należą: opóźnienia w transmisji sygnału, zniekształcenia przesyłanego sygnału (rozmycie impulsu, szum), przesłuchy, rozpraszanie mocy, tłumienie, dyspersja, nieliniowość optyczna szkła",
+      "category": "Zagadnienia podstawowe",
+      "tags": ["POFA", "PR", "CYPS", "ARSTE", "TSST"],
+      "source": "tele"
+    },
+    {
+      "question": "Metody przeciwdziałania ograniczeniom transmisyjnym kanałów telekomunikacyjnych.",
+      "answer": "Lepsze zagospodarowanie pasma, modulacja. Modulacja – samorzutna lub celowa zmiana parametrów sygnału. Może być wykorzystana do reprezentowania cyfrowej wiadomości jako przebiegów analogowych. Znane jako kluczowanie, posiada kilka technik (kluczowanie fazy, częstotliwości, amplitudy). Modulacja może być również wykorzystywana do przekazywania informacji w sygnale analogowym o wyższych częstotliwościach. Jest to przydatne, ponieważ niskiej częstotliwości sygnały analogowe nie mogą być skutecznie przekazane w wolną przestrzeń. Dlatego informacje z niskiej częstotliwości jak sygnał analogowy musi być nałożony na sygnał o wyższej częstotliwości (znany jako fala nośna) przed transmisją. Istnieje kilka różnych systemów modulacji dostępne dla osiągnięcia tego celu (dwa z najbardziej podstawowych to modulacja amplitudy i modulacja częstotliwości).",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Transmisja strumienia binarnego o dużej przepływności w kanale telekomunikacyjnym.",
+      "answer": "OFDM (ang. Orthogonal Frequency-Division Multiplexing, wielodostęp z ortogonalnym podziałem częstotliwości) – metoda zwielokrotnienia w dziedzinie częstotliwości polegająca na jednoczesnej transmisji wielu strumieni danych na ortogonalnych częstotliwościach nośnych. Rozłożenie transmisji o dużej przepływności na kilka wolniejszych strumieni umożliwia pracę systemu w kanałach, w których występuje zjawisko wielodrogowości. Jest szeroko stosowana w technice dostępu do internetu ADSL czy systemie telewizji cyfrowej DVB-T i DVB-T2. Obok takich zalet jak wysoka efektywność widmowa i odporność na zakłócenia powodowane przez interferencje międzysymbolową transmisja OFDM ma również wady, które ograniczają obszar jej zastosowań. Podstawową wadą jest wrażliwość na zniekształcenia nieliniowe co uniemożliwia zastosowanie modulacji wielotonowej w kanałach wymagających płaskiej obwiedni sygnału (np. kanał satelitarny). https://pl.wikipedia.org/wiki/OFDM http://cygnus.tele.pw.edu.pl/potc/lab05.pdf",
+      "category": "Zagadnienia podstawowe",
+      "tags": ["PR", "PTC"],
+      "source": "tele"
+    },
+    {
+      "question": "Telekomunikacyjny kanał stratny i bezstratny. Od czego i jak zależy pojemność kanału informacyjnego?",
+      "answer": "Przepustowość, pojemność kanału – w telekomunikacji i informatyce oznacza rzeczywistą szerokość pasma zmierzoną o określonej porze dnia przy użyciu określonych tras sieciowych i podczas transmisji siecią określonych zbiorów danych. Twierdzenie o przepustowości Shannona-Hartleya głosi, że można zwiększyć przepustowość wyrażoną w bitach na sekundę, poprzez zwiększenie szerokości pasma lub mocy sygnału, lub poprzez zmniejszenie szumów. Prawo Shannona: C = Blog10(1+S/N), gdzie C – przepustowość kanału w bitach na sekundę, B – szerokość pasma w hercach, S – moc sygnału, N – moc szumu, S / N – stosunek mocy sygnału do mocy szumów w skali liniowej.",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Transmisja danych w wolnej przestrzeni. Problemy związane z propagacją radiową i sposoby ich przezwyciężania.",
+      "answer": "Interferencja międzysymbolowa ISI (Inter-Symbol Interference) - zastosowanie transmisji wielotonowej - OFDM (Orthogonal Frequency Division Multiplexing). Wielodrogowość - OFDM. Interferencje - CDMA + Frequency Hopping (rozpraszanie widma + skakanie po częstotliwościach). Zakłócenia - zalety wykorzystania transmisji z rozpraszaniem widma (też CDMA). Złe warunki - adaptacja modulacji",
+      "category": "Zagadnienia podstawowe",
+      "tags": ["PR", "PTC"],
+      "source": "tele"
+    },
+    {
+      "question": "Rodzaje i własności filtrów cyfrowych. Odbiór optymalny sygnałów cyfrowych.",
+      "answer": "Filtry cyfrowe można podzielić na dwie grupy: 1. Filtry o skończonej odpowiedzi impulsowej (SOI, ang. finite impulse response – FIR). Filtry FIR są obecnie częściej stosowane niż IIR z powodu następujących zalet: Implementacja filtrów FIR może być łatwo zrównoleglona, Projektowanie filtrów FIR jest znacznie łatwiejsze niż filtrów IIR, Filtry FIR są zawsze stabilne, gdyż w ich funkcji transmitancji występują tylko zera, więc nie ma rekursywności mogącej spowodować niestabilność, W wielu zastosowaniach skończona odpowiedź impulsowa jest bardzo pożądana, Łatwo jest uzyskać w tego typu filtrach liniową fazę. Jedynymi, choć istotnymi, wadami filtrów FIR w porównaniu do IIR są: większa złożoność obliczeniowa, większe zapotrzebowania na pamięć operacyjną. 2. Filtry o nieskończonej odpowiedzi impulsowej (NOI, ang. infinite impulse response – IIR). Wynikają z tego dwie podstawowe zalety filtrów IIR w porównaniu do FIR: Niska złożoność obliczeniowa, Niewielkie zapotrzebowanie na pamięć operacyjną. Do wad filtrów IIR należy zaliczyć: Rekursywność filtru wprowadza potencjalne zagrożenie utraty stabilności, Projektowanie filtrów IIR jest znacznie trudniejsze niż w przypadku filtrów FIR, Filtry IIR są znacznie bardziej wrażliwe na błędy zaokrągleń, Nie można ich zaimplementować jako filtrów o liniowej fazie. https://elektronikab2b.pl/technika/33352-projektowanie-filtrow-cyfrowych",
+      "category": "Zagadnienia podstawowe",
+      "tags": ["SYMSE", "CYPS"],
+      "source": "tele"
+    },
+    {
+      "question": "Rodzaje zasobów komunikacyjnych wykorzystywanych w telekomunikacji oraz odpowiadające im technologie.",
+      "answer": "światłowód - sieci optyczne DWDM (szkieletowa sieć transmisyjna), częstotliwości - gsm, lte, 5g, poczta - chód, bieg człowieka-kuriera.",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Funkcje komunikacyjne systemów, ich wzajemne zależności i dobre praktyki implementacji.",
+      "answer": "Protokoły komunikacyjne? Protokoły internetowe?",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Architektura systemu do akwizycji i cyfrowego przetwarzania sygnałów akustycznych.",
+      "answer": "Urządzenie wejściowe (mikrofon), program nasłuchujący wejście mikrofonu, biblioteka do tego bo nie mam pojęcia jak to się robi niskopoziomowo, (wejście jako mikrofon, wyjście do pliku dźwiękowego).",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jak sprawdzić, czy dostępne w pamięci komputera tekst encyklopedii i sekwencja próbek dźwięku dadzą się dobrze skompresować?",
+      "answer": "oznaczać obszary ciszy, dla muzyki w której różnice między kanałami stereo są nieznaczne można zapisywać dokładnie zsumowany sygnał (mono), a różnice (które będą niewielkie) kodować oszczędniejszym sposobem, powtarzające się znaki kodować razem np hhh->3h, nie pamiętam nazwy, generalnie usuwanie informacji nadmiarowej",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Na jakiej podstawie należy dobierać protokół transportu danych między aplikacjami?",
+      "answer": "bezpieczeństwo (czy dane będą musiały być szyfrowane), jakie dane będą transportowane pomiędzy aplikacjami (krótka informacja, pliki duże/małe), pull vs push — czy protokół powinien być synchroniczny (klient odpytuje serwer, najczęściej przez protokół HTTP — REST), czy asynchroniczny (np. async message queue typu Apache Kafka, może też być HTTP, wtedy rozwiązaniem mogą być Webhooki) [przyp. 2022], połączeniowy vs bezpołączeniowy",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Możliwości połączenia radioteleskopu w Kampinosie z oddalonym ośrodkiem obliczeniowym, umożliwiającego przesyłanie danych ze szczytową szybkością 15 Gb/s.",
+      "answer": "W Kampinosie nie ma praktycznie zasięgu sieci (sprawdziłem...), kabel też ciężko położyć… 5G?",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Problemy związane z wewnątrzbudynkowym lokalizowaniem stacji mobilnej (smartfon, tablet, laptop).",
+      "answer": "Ściany, inne urządzenia, dużo urządzeń w małej przestrzeni, interferencje… Brak sygnału GPS. http://www.benchmark.pl/testy_i_recenzje/jak-poprawic-zasiec-sieci-wifi.html https://apd.usos.pw.edu.pl/diplomas/37885/ - 'System do lokalizacji użytkownika w oparciu o pomiary mocy sygnałów w sieci Wi-Fi' — praca inżynierska złożona 30 stycznia 2021, promotorem był Tomaszewski",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Zastosowanie sprzężenia zwrotnego decyzji w protokołach telekomunikacyjnych.",
+      "answer": "Sprzężenie zwrotne - jest to reakcja odbiorcy na komunikat nadawcy. Request-Response, ACK",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Projektowanie w cyklu życia systemów telekomunikacyjnych.",
+      "answer": "??? Też tak średnio, bo nawet ukochany przez naszych doktorów Ericsson adoptuje Agile dość mocno w swoim biznesie: https://www.ericsson.com/en/blog/2020/1/agile-and-lean-mindset-at-ericsson https://www.ericsson.com/en/blog/3/2022/4/rd-center-in-od-poland",
+      "category": "Zagadnienia podstawowe",
+      "tags": ["TSST"],
+      "source": "tele"
+    },
+    {
+      "question": "Kryteria oceny używane przy projektowaniu urządzeń i systemów telekomunikacyjnych [...]",
+      "answer": "gubione dane (Packet Loss), prędkość przesyłu, jakość, cena (ostatnia mila).",
+      "category": "Projektowanie urządzeń i systemów telekomunikacyjnych",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Pozatechniczne aspekty projektowania urządzeń, systemów i sieci telekomunikacyjnych.",
+      "answer": "rozwiązania podobne, czy ktoś w ogóle będzie korzystał - czy da radę skorzystać, czy zbyt skomplikowane, zarobek w stosunku do ceny, jak szybko się przedawni, no wiadomo, że kabla nie położysz w solidnej skale ani nie przeorasz autostrady dla światłowodu, a weź się dogadaj z właścicielami ziemi, czy da radę w miarę łatwo upgrade'ować urządzenia w sieci w przypadku wprowadzenia jakiejś sieci nowej generacji (jak nie wiem np. z pakietówką w GSM - GPRS)",
+      "category": "Projektowanie urządzeń i systemów telekomunikacyjnych",
+      "tags": ["OST"],
+      "source": "tele"
+    },
+    {
+      "question": "Cechy systemu cyfrowego decydujące o wyborze technologii, w jakiej powinien on być zrealizowany.",
+      "answer": "Pewnie tutaj chodzi o ASIC / FPGA / SoC: Ile chcemy wyprodukować urządzeń: bardzo dużo — najlepiej ASIC, dość mało — FPGA, prototyp lub pierwsza wersja, która nie wiemy jak się sprzeda — SoC; Jak będziemy musieli dostrajać produkt, czy znamy dokładnie wymagania: wymagania się nie zmienią nigdy dla tej wersji produktu — ASIC, mogą się zmienić za jakiś czas — FPGA, będą się zmieniać często lub nawet będzie konieczny update przez sieć — SoC; Energooszczędność: ASIC najbardziej, SoC najmniej; Budżet: ASIC najtańsze jednostkowo, najdroższe ogólnie, bo jest duży koszt początkowy, żeby rozkręcić taśmę produkcyjną, więc żeby się opłacało, trzeba wyprodukować tysiące jak nie miliony urządzeń, FPGA i SoC droższe jednostkowo i tańsze ogólnie przy mniejszym nakładzie; Czas do wejścia na rynek (Time To Market): ASIC najdłużej, bo trzeba zaprojektować układ nie tylko logicznie w jakimś VHDLu, ale też fizycznie, rozkręcić taśmę i takie tam, FPGA krócej, bo trzeba zaprogramować logikę w VHDLu czy Verilogu, SoC najkrócej, bo można zaprogramować w C, czy innym niskopoziomowym języku, ale i tak to będzie o niebo szybciej niż VHDL.",
+      "category": "Projektowanie urządzeń i systemów telekomunikacyjnych",
+      "tags": ["UCYF"],
+      "source": "tele"
+    },
+    {
+      "question": "Jak osiągnąć równowagę między elastycznością (łatwością modyfikacji) i wydajnością realizacji systemu cyfrowego?",
+      "answer": "Można zastosować rozwiązanie hybrydowe — ASIC do najbardziej krytycznych i trudnych do zrealizowania na CPU zadań, SoC do wszystkich innych. Przykładem może być Apple T2 chip, który jest ASIC i służy do konkretnych zadań, które są dość mało wydajne na CPU, np. szyfrowanie, albo uwierzytelnianie biometryczne. Szyfrowanie zaimplementowane na T2 to szyfrowanie symetryczne AES, którego nie da się zmienić przez update systemu, ale za to jest bardzo wydajne. To jest ta równowaga.",
+      "category": "Projektowanie urządzeń i systemów telekomunikacyjnych",
+      "tags": ["UCYF"],
+      "source": "tele"
+    },
+    {
+      "question": "Czy systemy cyfrowe są tańsze w porównaniu z systemami analogowymi, biorąc pod uwagę cykl życia systemu (specyfikacja, projektowanie, wytwarzanie, utrzymanie, rozszerzanie możliwości)?",
+      "answer": "https://livesound.pl/tutoriale/3938-technika-cyfrowa-podstawy.-zacznijmy-od-poczatku https://strefainzyniera.pl/artykul/1037/czujniki-analogowe-i-cyfrowe Czujnik cyfrowy: specyfikacja - ..., projektowanie - prostota układów realizujących operacje logiczne i arytmetyczne na zmiennych binarnych, łatwość ich generowania, wytwarzanie - brak konieczności wzmacniania sygnału, utrzymanie - pewność transmisji cyfrowej, łatwość zapamiętywania zmiennych binarnych, rozszerzanie możliwości - większe, przetwarzanie sygnału cyfrowego jest prostsze",
+      "category": "Projektowanie urządzeń i systemów telekomunikacyjnych",
+      "tags": ["UCYF"],
+      "source": "tele"
+    },
+    {
+      "question": "Do czego stosujemy języki opisu sprzętu HDL? Dlaczego w niektórych z tych zastosowań nie możemy stosować uniwersalnych języków programowania?",
+      "answer": "Pierwotną ideą stojącą za językami HDL była chęć modelowania układów cyfrowych w sposób w pewnym stopniu podobny do sposobu wytwarzania oprogramowania dla komputerów ogólnego przeznaczenia. Dopiero z czasem zauważono, że języki te można również wykorzystać w procesie syntezy, tj. translacji opisu słownego w tym przypadku, poprzez opis sieci połączeń, do fizycznej implementacji w strukturach programowalnych. Najpopularniejszymi zestandaryzowanymi językami HDL są VHDL oraz Verilog (z rozszerzeniem SystemVerilog). Obecnie języki HDL, choć ustępują miejsca rozwiązaniom wyższego poziomu na tym polu, są także używane w procesie weryfikacji układów cyfrowych (funkcjonalnej, czasowej). Uniwersalne języki programowania projektowane z myślą o komputerach ogólnego przeznaczenia (zawierajacych mikroprocesor) w diametralnie odmienny sposób podchodzą do kwestii takich jak: przechowywanie zmiennych, czas, etc. Języki ogólnego przeznaczenia traktują te kwestie w sposób bardzo pobłażliwy, tzn. ukrywają przed programistą aspekty fizyczne, skupiając się jedynie na algorytmicznym i abstrakcyjnym sednie danego problemu, pozostawiajac resztę kompilatorom i systemom operacyjnym.",
+      "category": "Projektowanie urządzeń i systemów telekomunikacyjnych",
+      "tags": ["UCYF"],
+      "source": "tele"
+    },
+    {
+      "question": "Procedury testowania sprzętowej realizacji zaprojektowanego systemu teleinformatycznego. Jakie cechy/własności/parametry można/powinniśmy testować?",
+      "answer": "???",
+      "category": "Projektowanie urządzeń i systemów telekomunikacyjnych",
+      "tags": ["TSST"],
+      "source": "tele"
+    },
+    {
+      "question": "Ocena jakości oprogramowania: miary, metody, problemy.",
+      "answer": "Najlepszą metryką jakości oprogramowania jest stosunek liczby błędów, usterek i awarii aplikacji do liczby aktywnych użytkowników w jakimś okresie czasowym (miesiąc, kwartał, rok). Istnieje jednak o wiele więcej metod, niektóre z nich to: pokrycie kodu produkcyjnego testami (%), w samym pokryciu można wymienić procentowe pokrycie funkcji, linijek kodu, czy gałęzi (branch: ify, switche); zadowalające wyniki testów wydajnościowych; zadowalające metryki biznesowe, tutaj może być dosłownie cokolwiek, co obchodzi daną firmę: liczba wygenerowanych faktur w systemie fakturującym, liczba wywołań API, np. w usłudze udostępniania zdarzeń pogodowych; zadowalające metryki techniczne, takie jak: zużycie pamięci przez aplikację, liczba zdrowych podów w Kubernetesie, obciążenie bazy danych, liczba błędów w wywołaniach API (np. 500 Internal Server Error, czy 404 Not Found). Do tych metryk już chyba cały świat używa Grafany, więc można ją utożsamiać z wizualizacją tych wszystkich metryk. Podsumowując, jeśli ludzie chcą nadal płacić za nasz produkt albo używać bezpłatnie, jeśli w to celujemy, robimy dobrą robotę.",
+      "category": "Projektowanie urządzeń i systemów telekomunikacyjnych",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Walidacja, weryfikacja i testowanie systemów wbudowanych.",
+      "answer": "https://www.embedded.com/the-basics-of-embedded-software-testing-part-1/",
+      "category": "Projektowanie urządzeń i systemów telekomunikacyjnych",
+      "tags": ["TSST"],
+      "source": "tele"
+    },
+    {
+      "question": "Zapewnianie wiarygodności (odpowiedniego stopnia zaufania do poprawności działania) urządzeń i systemów telekomunikacyjnych.",
+      "answer": "QoS? Z zaufaniem kojarzy mi się też autoryzacja, autentykacja i szyfrowanie (ale to bardziej BUS).",
+      "category": "Projektowanie urządzeń i systemów telekomunikacyjnych",
+      "tags": ["ZST", "SIP"],
+      "source": "tele"
+    },
+    {
+      "question": "Co powinien wziąć pod uwagę projektant wirtualnych sieci prywatnych (VPN)?",
+      "answer": "https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&ved=2ahUKEwjC0bWw58bmAhXKY1AKHSXKDzgQFjACegQIBhAC&url=https%3A%2F%2Fwww.wt.pw.edu.pl%2Fcontent%2Fdownload%2F618%2F3160%2Ffile%2Fsiergiejczyk.pdf&usg=AOvVaw0p9XomoV0SQinPhZl8us4c Sieć VPN w założeniu powinna zapewniać: poufność, integralność i autentyczność przesyłanych danych. Ogólnie wyróżniamy trzy powszechnie stosowane rodzaje sieci VPN: zaufany VPN, bezpieczny VPN oraz hybrydowy VPN. Zabezpieczenia VPN działają zwykle na urządzeniach firewall – zaporach sieciowych, jednak ich projektowanie można wykonać oddzielnie. Realizują one bowiem inne, dla siebie specyficzne założenia ochrony. Projektując zabezpieczenia VPN należy kolejno przechodzić przez następujące etapy: Ustalenie usług systemu informatycznego wymagających ochrony VPN, Oszacowanie znaczenia usług dostępnych poprzez VPN dla instytucji, określane zazwyczaj w odniesieniu do realizowanych bądź wspomaganych zadań biznesowych instytucji, Specyfikacja wymagań bezpieczeństwa, której wynik umożliwia dokonanie wyboru co do użycia odpowiedniej technologii zabezpieczeń (algorytmów szyfrowania, funkcji haszujących, metod uwierzytelniania i środków ochrony przed awariami), Ustalenie struktury i topologii sieci VPN. W schemacie sieci VPN należy przedstawić lokalizację urządzeń i klientów VPN oraz tunele site-site (w topologii kraty lub zcentralizowanej) i client-site, Specyfikacja zabezpieczeń dla każdego tunelu VPN. Powinna zawierać takie parametry, jak: metoda uwierzytelniania VPN, algorytmy szyfrowania i uwierzytelniania wiadomości, w przypadku tuneli IPSec także tryb fazy 1 IKE, grupę Diffiego-Hellmana, PFS i Replay Protection, NAT-T, czasy renegocjacji SA, Dead Peer Detection, Specyfikacja urządzeń/klientów VPN zawierająca parametry, które mogą być negocjowane. Dla tuneli IPSec są to m.in.: adresacja urządzenia/klienta VPN, domena VPN, wspierane metody uwierzytelniania i szyfrowania, wspierane grupy Diffiego-Hellmana, wspierane opcje ochrony, obsługa NAT-T. Parametry, które pomogą w wyborze odpowiedniego sprzętu, jak i oprogramowania dla projektowanej sieci VPN to między innymi: parametry wydajnościowe, jak najwyższa ciągła przepustowość, parametry bezpieczeństwa, jak wspierane mechanizmy uwierzytelniania i szyfrowania, maksymalna liczba jednoczesnych połączeń, integracja z istniejącą infrastrukturą sieciową, dostępność wsparcia technicznego i łatwa możliwość rozbudowy.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["ZST"],
+      "source": "tele"
+    },
+    {
+      "question": "Zapewnienie odporności sieci telekomunikacyjnych na nieprzewidziane zjawiska.",
+      "answer": "https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&ved=2ahUKEwixi93c6sbmAhWDoaQKHTfsB6wQFjAAegQIAxAC&url=http%3A%2F%2Fyadda.icm.edu.pl%2Fyadda%2Felement%2Fbwmeta1.element.baztech-article-BATA-0013-0023%2Fc%2Fhttpwww_itl_waw_plczasopismatiti20103-43.pdf&usg=AOvVaw2oIEbBXuvnd1IzSprjbr5j",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["TSST"],
+      "source": "tele"
+    },
+    {
+      "question": "Wybór medium transmisji dla poszczególnych obszarów architektury sieci telekomunikacyjnej.",
+      "answer": "Near-field (NFC) - bezprzewodowo (częstotliwości), Body (BAN), Personal (PAN), Near-me (NAN) - bezprzewodowo (częstotliwości) WPAN, Bluetooth, ZigBee, IrDA, Local (LAN) - bezprzewodowo (częstotliwości) Ethernet, WiFi, Backbone - kabel, światłowód, PSTN, Metropolitan (MAN) - DWDM?, Wide (WAN) - bezprzewodowo, światłowód?, Cloud (IAN) - łączenie endpointów głosowych i danych 'over IP', Internet, Interplanetary Internet - wiązka światła wysłana w kosmosie https://en.wikipedia.org/wiki/Wide_area_network",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["PTC"],
+      "source": "tele"
+    },
+    {
+      "question": "Metody i algorytmy stosowane w komunikacji video w sieci Internet.",
+      "answer": "Używa się macierzy dyskretnej transformacji kosinusowej (DCT). ZigZag - używane w kompresji JPEG. MPEG-2 - zastosowano kodowanie RLE – ang. Run-Length Encoding. W miejsce sekwencji powtarzających się symboli przesyłana jest informacja o jej długości, co pozwala skrócić słowo. Kodowanie Huffmana - Kolejnym etapem w kompresji MPEG jest kodowanie słów powstałych w wyniku RLE tak aby uzyskać ciąg binarny o wysokim stopniu kompresji. Ponieważ w tym przypadku nie możemy już tracić informacji należy zastosować wybrany algorytm kodowania bezstratnego. Powszechnie stosowane jest kodowanie Huffmana, które przekształca słowa w binarne symbole kodowe o zmiennej długości. https://drive.google.com/drive/folders/1rqpDTlC4EqKMeMCnllIwmjMOKSiZ2rcD",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["PTC", "LPTC"],
+      "source": "tele"
+    },
+    {
+      "question": "W jaki sposób spełnia się w sieciach IP oraz w systemach końcowych wymagania związane z przesyłaniem ruchu w czasie rzeczywistym?",
+      "answer": "???",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Sieć przedsiębiorstwa jest przyłączona do Internetu za pośrednictwem dwóch operatorów: ISP A i ISP B. Za każde połączenie odpowiada osobny router brzegowy. Jakie warunki techniczne muszą być spełnione, żeby firma mogła mieć wpływ na rozpływ ruchu wychodzącego i przychodzącego do jej sieci przez te połączenia?",
+      "answer": "MED? is a hint to external neighbors about the preferred path into an autonomous system (AS) that has multiple entry points. The MED is also known as the external metric of a route. A lower MED value is preferred over a higher value.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["ZST"],
+      "source": "tele"
+    },
+    {
+      "question": "Routing w sieci Internet. Optymalny schemat adresacji dla routingu hierarchicznego.",
+      "answer": "https://drive.google.com/drive/folders/1xdUtLeuW7xUr3EGCQqDOdKyZyFqhqx1O Routing statyczny - Routing statyczny używany jest wówczas, gdy mapa połączeń sieciowych jest programowana w routerze 'ręcznie' przez administratora. W razie, gdy jakaś ściezka zostanie przerwana, administrator musi przeprogramować router, aby odpowiednie pakiety mogły dotrze do celu. W systemach sieciowych o kluczowym znaczeniu taki sposób trasowania jest niemożliwy do zaakceptowania. Stosuje się więc dynamiczne routery, które automatycznie diagnozują stan połączeń i wyznaczają połączenia alternatywne. Protokół OSPF - Protokół OSPF (ang. Open Shortest Path First) został zaprojektowany, by spełniać potrzeby sieci opartych na IP, uwierzytelnianiu źródła trasy, szybkością konwergencji, oznaczaniem tras przez zewnętrzne protokoły routingu oraz podawanie tras w trybie rozgłoszeniowym. W przeciwieństwie do protokołów RIP i IGRP, które ogłaszają swoje trasy tylko sąsiednim routerem, routery OSPF wysyłają ogłoszenia stanu łącza do wszystkich routerów w obrębie tego samego obszaru hierarchicznego poprzez transmisję IP w trybie rozgłoszeniowym. Ogłoszenie stanu łącza zawiera informacje dotyczące podłączonych interfejsów, używanych metryk oraz inne niezbędne do przetwarzania baz danych ścieżek sieciowych i topologii. Routery OSPF gromadzą informacje na temat łącza danych i uruchamiaj algorytm SPF (znany także jako algorytm Dijkstry), aby obliczy najkrótszą ściekę do każdego węzła. Protokół RIP (ang. Routing lnformation Protocol) - jest protokołem routingu o trybie rozgłoszeniowym,w którym zastosowano algorytm distance-vector, który jako metryki używa licznika skoków między routerami. Maksymalna liczba skoków wynosi 15. Każda dłuższa trasa jest jako nieosiągalna, poprzez ustawienie licznika skoków na 16. Informacje o routingu w protokole RIP przekazywane są z routera do sąsiednich routerów przez rozgłoszenie IP z wykorzystaniem protokołu UDP i portu 250. Jest on szeroko stosowany w sieciach jako protokół wewnętrzny IGP (Interior Gateway Protocol), co oznacza, że wykonuje routing pojedynczym autonomicznym systemem albo protokołem zewnętrznym EGP (Exterior Gateway Protocol) – wykonuje routing pomiędzy różnymi autonomicznymi systemami. Protokół RIP jest obecnie szeroko wykorzystywany w Internecie i używany w sieciach jako podstawowa metoda wymiany informacji o routingu pomiędzy routerami. Protokół IGRP (ang. Interior Gateway Routing Protocol) został zaprojektowany, aby wyeliminować pewne mankamenty protokołu RIP oraz poprawić obsługę większych sieci o różnych przepustowościach łączy. IGRP, podobnie jak RIP, używa trybu rozgłoszeniowego do przekazywania informacji o routingu sąsiednim routerom. Jednak IGRP ma własny protokół warstwy transportu. Nie wykorzystuje UDP ani TCP do przekazywania informacji na temat trasy sieciowej. Oferuje on trzy główne rozszerzenia wzglądem protokołu RIP. Po pierwsze może obsługiwać sieć do 255 skoków miedzy routerami. Po drugie potrafi rozróżniać odmienne rodzaje nośników połączeń i związane z nimi koszty. Po trzecie oferuje szybszą konwergencję, dzięki użyciu aktualizacji typu flash. http://home.agh.edu.pl/~opal/sieci/instrukcje/routing.pdf http://zstil.zagan.pl/files/S1.pdf https://www.wiakom.pl/pdf/032.pdf",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["SIP"],
+      "source": "tele"
+    },
+    {
+      "question": "Warianty architektury sieci transportowej na potrzeby operatora sieci komórkowej na terenie Polski.",
+      "answer": "LTE https://studia.elka.pw.edu.pl/f-pl/19L/103B-TLSST-ISP-SKRU/priv/Wyk%C5%82ady/SKRU-C6-LTE.pdf",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["SKRU"],
+      "source": "tele"
+    },
+    {
+      "question": "Zapotrzebowania ruchowe komunikacji typu unicast, multicast i anycast; sposoby ich obsługi w sieci.",
+      "answer": "Multicast in corporate environments where all routers are multicast-enabled can save quite a bit of bandwidth. - multicast to oszczędność ruchu w sieci. Anycast – rodzaj transmisji sieciowej, w której dane wysyłane są do topologicznie najbliższego (czyli teoretycznie najlepszego) odbiorcy (węzła). - anycast ma stosunkowo niewielkie zapotrzebowanie ruchowe, bo znajduje najbliższy węzeł. Unicast - zapotrzebowanie chyba największe, ten sam film na netflixie wyśle się w tym samym czasie oddzielnie do różnych odbiorców.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["SIP"],
+      "source": "tele"
+    },
+    {
+      "question": "Sposoby zabezpieczenia przed awariami wielowarstwowej sieci transmisyjnej.",
+      "answer": "Sygnalizacja, sygnalizacja i jeszcze raz sygnalizacja. Rerouting, projektowanie ścieżek obejściowych, samokonfigurujące się sieci (dynamiczne protokoły routingu), powiadamiamy usera dopiero kiedy sam zacznie krzyczeć lub całkowicie straci sieć. https://patentimages.storage.googleapis.com/36/02/70/0171bbf5840904/US2002009 3954A1.pdf",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["TSST", "ZST"],
+      "source": "tele"
+    },
+    {
+      "question": "Przyczyny odejścia od stosowania w sieciach komunikacji ruchomej TDMA/FDMA (2G) jako techniki łącza radiowego na rzecz WCDMA (3G), a następnie OFDMA/SC-CDMA (4G).",
+      "answer": "WCDMA: Główna idea techniki Wideband Code Division Multiple Access (wielodostęp z podziałem kodowym) związana jest z użyciem wspólnego kanału transmisyjnego o szerokości 5 MHz dla wielu jednoczesnych transmisji (które są rozpraszane w całym, około pięciomegahercowym paśmie, wymaga precyzyjnego sterowania mocą). Dla potrzeb komunikacji operator musi zdefiniować dwa takie zakresy częstotliwości – jeden do transmisji z terminali do stacji bazowej (uplink), drugie dla transmisji ze stacji bazowej w kierunku terminali (downlink) (jeśli operator jest w posiadaniu odpowiednio dużego zakresu częstotliwości, może zdefiniować więcej takich par). Użytkownicy nie są rozróżniani za pomocą kombinacji szczelin i częstotliwości. Są rozróżniani na podstawie różnych kodów transmisyjnych. Aby rozproszyć transmisje w kanałach fizycznych na 5 MHz pasmo stosuje się tzw. ciągi ortogonalne (nazywane także ciągami OVSF, Orthogonal Variable Spreading Factor), które umożliwiają uzyskanie różnych współczynników rozproszenia. Ciąg danych przetworzony za pomocą ciągów rozpraszających jest następnie mnożony przez tzw. kody scramblujace (ang. scramble codes) (np. Ciągi Golda). Dzięki tej operacji odbiornik, znając użyty kod, może wyodrębnić transmisję związaną z konkretnym nadajnikiem ze wspólnego kanału transmisyjnego. W danej komórce (ang. cell) różnym terminalom nadającym w stronę sieci (uplink) przypisany jest różny kod skramblujacy, różne stacje bazowe pracujące w sąsiadujących ze sobą komórkach (lub anteny stacji bazowej nadające w sąsiadujących ze sobą sektorach) muszą używać innego kodu skramblujacego podczas kodowania transmisji w kierunku obsługiwanych przez nie terminali (downlink).",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["SKRU"],
+      "source": "tele"
+    },
+    {
+      "question": "Koncepcje działania operatorów wirtualnych MVNO/MVNE.",
+      "answer": "brak własnej sieci dostępowej i przyznanych częstotliwości, płacą operatorom fizycznym za korzystanie z infrastruktury, w zależności od przyjętego modelu działalności mogą korzystać w 100% z infrastruktury innego operatora lub posiadać niektóre elementy związane z komutacją i obsługą połączeń. UKE zaproponował trzy profile działalności wirtualnych operatorów w kontekście posiadanej przez nich infrastruktury teleinformatycznej: dostawca usług (ang. service provider) – nie posiada własnej infrastruktury sieciowej, zakresu numeracyjnego ani kart SIM. Może posiadać własny system billingowy; zaawansowany dostawca usług (ang. enhanced service provider) – posiada własny system billingowy oraz platformę usług dodanych. Ma możliwość zarządzania dostępem do poszczególnych usług dla swoich abonentów (baza HLR). Posiada własny zakres numeracyjny, indywidualny kod sieci (National Destination Code, NDC), dysponuje własnymi kartami SIM; pełen MVNO (ang. full MVNO) – posiada całą infrastrukturę telekomunikacyjną oprócz sieci radiowej.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["OST"],
+      "source": "tele"
+    },
+    {
+      "question": "Scenariusze wykorzystania techniki chmury obliczeniowej przez operatora telekomunikacyjnego.",
+      "answer": "https://www.telko.in/chmura-czyli-lyk-swiezego-powietrza-dla-operatorow-telekomunikacyjnych-w-okresie-transformacji-cyfrowej Dzięki rozwiązaniom opartym o chmurę, operator telekomunikacyjny może szybko i łatwo konfigurować zasoby zgodnie z wymaganiami klienta: budować, testować i uruchamiać usługi w trybie fail fast, wprowadzać innowacje i automatyzować praktycznie wszystko. Przeniesienie operacji do chmury zdejmuje z barków operatora telekomunikacyjnego ciężar utrzymywania monolitycznej infrastruktury fizycznej, za którą trzeba płacić niezależnie od tego, czy wykorzystuje się ją w całości czy nie. W chmurze operacje mogą być automatycznie skalowane stosownie do obserwowanego w danym czasie zapotrzebowania, a operatorzy płacą tylko za to, z czego w danej chwili korzystają.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["OST"],
+      "source": "tele"
+    },
+    {
+      "question": "Sterowanie obciążeniem w sieciach TCP/IP.",
+      "answer": "http://home.agh.edu.pl/~opal/sieci/wyklady/7-tcp_udp.pdf",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["SIP"],
+      "source": "tele"
+    },
+    {
+      "question": "Proces planowania sieci dostępowej FTTH w mieście średniej wielkości.",
+      "answer": "główne zamieszkane ulice, potem tam gdzie mamy najwięcej klientów??? pewnie lecimy najpierw do bloków, na początku nie mamy żadnych klientów bo nie pociągneliśmy im kabla xD",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["SKRU"],
+      "source": "tele"
+    },
+    {
+      "question": "Dostęp do medium w bezprzewodowych sieciach dostępowych",
+      "answer": "???",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Pomiary w sieciach pakietowych",
+      "answer": "Opóźnienie przekazu pakietów, Zmienność opóźnienia przekazu pakietów, Poziom strat/błędnych pakietów, Dostępność usługi IP. Metody pomiaru: aktywna: łatwa implementacja, wykorzystywana przez większość znanych narzędzi i systemów pomiaru parametrów QoS w komercyjnych i badawczych sieciach IP; pasywna: trudna implementacja, w przypadku obserwacji w jednym tylko punkcie pomiar może dotyczyć charakterystyki przesyłanego ruchu, jak np. średniej szybkości bitowej ruchu na danym łączu. W przypadku, kiedy rozważamy dwa punkty pomiarowe, metoda pasywna może też być wykorzystana do pomiaru wartości metryk jakości przekazu pomiędzy tymi punktami; on-line: monitorowanie na bieżąco działającej sieci; off-line: testy nowych urządzeń i mechanizmów dla zapewnienia QoS, przeprowadzane w sieciach laboratoryjnych. http://aai.tele.pw.edu.pl/data/SWUS/swus_lab_pomiary.pdf",
+      "category": "Sieci telekomunikacyjne",
+      "tags": ["SWUS"],
+      "source": "tele"
+    },
+    {
+      "question": "Zastosowania sieci ICN (ang. Information Centric Network).",
+      "answer": "Information-centric networking (ICN) is an approach to evolve the Internet infrastructure to directly support this use by introducing uniquely named data as a core Internet principle. Data becomes independent from location, application, storage, and means of transportation, enabling in-network caching and replication. The expected benefits are improved efficiency, better scalability with respect to information/bandwidth demand and better robustness in challenging communication scenarios. These concepts are known under different terms, including but not limited to: Network of Information (NetInf), Named Data Networking (NDN) and Publish/Subscribe Networking. ICN concepts can be applied to different layers of the protocol stack: name-based data access can be implemented on top of the existing IP infrastructure, e.g., by providing resource for TB naming, ubiquitous caching and corresponding transport services, or it can be seen as a packet-level internetworking technology that would cause fundamental changes to Internet routing and forwarding. In summary, ICN is expected to evolve the Internet architecture at different layers. https://irtf.org/icnrg",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    }
+  ]
+}

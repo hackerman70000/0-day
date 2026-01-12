@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Instructor {
+  id        String     @id @default(cuid())
+  title     String
+  firstName String
+  lastName  String
+  notes     String?
+  questions Question[] @relation("QuestionInstructors")
+
+  @@unique([firstName, lastName])
+  @@index([lastName])
+}
+
+model Category {
+  id        String     @id @default(cuid())
+  name      String
+  slug      String     @unique
+  questions Question[]
+
+  @@index([slug])
+}
+
+model Tag {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  questions Question[] @relation("QuestionTags")
+
+  @@index([name])
+}
+
+model Question {
+  id          String       @id @default(cuid())
+  question    String
+  answer      String?
+  aiAnswer    String?
+  source      String
+  category    Category     @relation(fields: [categoryId], references: [id])
+  categoryId  String
+  instructors Instructor[] @relation("QuestionInstructors")
+  tags        Tag[]        @relation("QuestionTags")
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([categoryId])
+  @@index([createdAt])
+  @@index([source])
+}

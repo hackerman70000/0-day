@@ -1,0 +1,984 @@
+{
+  "questions": [
+    {
+      "question": "Routing w sieciach IP",
+      "answer": "Omówić podziały: statyczny - dynamiczny, wewnątrz - międzydomenowy, distance vector - link state. W OSPF wybór ścieżki opiera się przede wszystkim na ustawieniach administratora, a następnie na metrykach łączy na ścieżce.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Routing międzyoperatorski (międzydomenowy) - protokoły, metryki",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co to DNS? Jakie dodatkowe informacje zawierają wpisy w tabeli + opisać typy wpisów",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Podstawy REST API",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Pojęcie informacji",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Transformata DCT",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kwantyzacja - czym jest i po co. Jakie zastosowania w rzeczywistości. Różnica między równomierną a nierównomierną. Czy w językach programowania istnieje kwantyzacja.",
+      "answer": "Kwantyzacja to proces dyskretyzacji wartości. W językach programowania nie da się zapisać liczby niewymiernej w jakiejkolwiek postaci, bo wymagałoby to nieskończonych zasobów, których nie mamy.",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jakie własności sygnału umożliwiają jego efektywną kompresję bezstratną?",
+      "answer": "Powtarzalność, bo możemy zakodować sekwencję oraz liczbę powtórzeń oraz to, że pewne symbole występują częściej niż inne -> kodowanie Huffmana.",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co to jest kwantyzacja równomierna i nierównomierna?",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Sieci NGN",
+      "answer": "Należy się powołać na dokument ITU, wymienić główne postulaty. W opisie różnorodności usług należy użyć słowa 'konwergencja'.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "IoT - protokoły i przykładowe aplikacje",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Omówienie ogólnej charakterystyki systemu IMS",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Główne założenia 5G",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Zasada dualności na znak sygnałowca",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Charakterystyka widmowa systemów liniowych",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co Pan wie o transmitancji?",
+      "answer": "Transmitancja jest tylko w dziedzinie częstotliwości, w dziedzinie czasu odpowiada jej odpowiedź impulsowa.",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co to system liniowy, co to zasada superpozycji oraz co to kombinacja liniowa sygnałów",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Czy da się zaimplementować optycznie sieć neuronową. Jakie są zagrożenia.",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jak charakterystyka mediów transmisyjnych może przyczynić się do rozwoju sektora teleinformatycznego",
+      "answer": "Chodziło o cechy mediów transmisyjnych.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wpływ charakterystyki częstotliwościowej na transmisję/przepływność",
+      "answer": "Jak zwiększa się częstotliwość to zwiększa się tłumienie. Sygnał prostokątny po przejściu przez charakterystykę filtru będzie postrzępiony. Pasmo ~ przepływność (tw. Shannona), ale można osiągnąć więcej używając modulacji.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Sieci dostępowe - ich właściwości i ograniczenia",
+      "answer": "Sieci dostępowe to ostatnia mila, najdroższa część infrastruktury. Podział: kable miedziane (DSL, DOCSIS) - duża impedancja i ograniczone pasmo; światłowodowe (PON, aktywny Ethernet) - małe tłumienie i bardzo szerokie pasmo (setki gigabitów na dziesiątki/setki kilometrów); radio (sieci komórkowe, Wi-Fi) - bezprzewodowe, ale ograniczone pasmo, podatne na warunki atmosferyczne i geometrię terenu, problem z wieloma użytkownikami. Stosuje się OFDM by zapobiegać degradacji.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Właściwości kanału radiowego w komunikacji mobilnej",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Dyspersja w światłowodach, metody kompensacji. Podstawowe parametry światłowodu",
+      "answer": "Podstawowe parametry światłowodu: tłumienie i współczynnik dyspersji. Dyspersja modowa - spowodowana różnymi drogami propagacji modów, kompensacja przez włókna gradientowe. Dyspersja chromatyczna - różnica w prędkości propagacji różnych długości fal (dyspersja materiałowa i falowodowa). Dyspersja polaryzacyjna - w światłowodzie jednomodowym, dwie różne polaryzacje światła rozchodzą się z różnymi prędkościami.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Dyspersja - rodzaje, opis, jak się kompensuje poszczególne rodzaje?",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Twierdzenie Shannona, co to, wzór, miara informacji",
+      "answer": "Miarą informacji jest entropia.",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Pytanie z PSTKM - po co stosujemy optymalizacje, metody (np. alokacja przepływów)",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Warstwy funkcjonalne sieci i rola warstwy sterowania",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "BGP",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co to jest VPN, gdzie się używa i jak się realizuje?",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Rola płaszczyzny zarządzania, sterowania i transportu w sieciach",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wykrywanie błędów transmisji w warstwie sieciowej/IP",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Czy ma znaczenie współpraca operatorów telekomunikacyjnych wobec routingu",
+      "answer": "Tak, bo na styku biznesowym mają więcej wiedzy o penetracji sieci, obciążeniu, klientach. Dotyczy protokołów routingu: BGP (międzydomenowy, ustalane są polityki routingu przez administratorów), OSPF (wewnątrzdomenowy, wykorzystuje algorytm Dijkstry do wyznaczania optymalnej ścieżki).",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Monitorowanie w sieci IP QoS - powód stosowania",
+      "answer": "Stosowane po to, aby sprawdzić czy nadawany ruch jest zgodny z deklaracjami.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Porównanie stosu TCP/IP i OSI",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Rodzaje usług w chmurze",
+      "answer": "PaaS (Platform as a Service), SaaS (Software as a Service), IaaS (Infrastructure as a Service) z krótkim opisem i przykładem. Dodatkowo CaaS (Container as a Service).",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody zapewnienia poprawnej/ciągłej transmisji w sieciach IP",
+      "answer": "FEC i ARQ na poziomie kodowania. QoS (ciężko zapewnić w Internecie bo duża różnorodność usług - podejścia IntServ i DiffServ). Badanie parzystości bitów na poziomie ramek Ethernet. Routing zapewnia znajdowanie kolejnych ścieżek jak węzeł się przewróci - pakiety z jednej transmisji mogą dojść każdy inną drogą.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wszystko o routingu (czym jest połączenie)",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Protokoły routingu (podział, rodzaje, hasła typu Dijkstra)",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Ogólne pytanie o routing - co to oznacza, jakie mamy podziały IP, ad-hoc",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Klasyfikacje systemów routingu",
+      "answer": "Statyczny, dynamiczny oraz międzydomenowy i wewnątrz domenowy przy systemach autonomicznych.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co to znaczy, że sieć zapewnia jakość?",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "W jaki sposób można zapewnić QoS dla sieci IP",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "IntServ - wszystko co się wie",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jak działa komunikator internetowy",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Routing statyczny i dynamiczny. Co jest wymieniane w ramach protokołów routingu, co to jest protokół routingu, co administrator musi robić w sieciach z takimi typami routingu",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Protokoły routingu (co to jest, do czego służy, jakie są ich rodzaje, czy możliwy byłby bez nich routing)",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Zarządzanie w sieciach telekomunikacyjnych",
+      "answer": "Chodziło o bezpieczeństwo, dostępność itp.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jak efektywnie przesyłać obraz - trochę o jpg, png i kompresji",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kodowanie źródłowe, bezstratne i stratne (opis, różnice, przykłady)",
+      "answer": "Kodowanie źródłowe - dzięki temu mniej informacji przesyłamy w kanale transmisyjnym i taka transmisja jest bardziej efektywna.",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Zalety i wady transmisji radiowej",
+      "answer": "Zalety: dowiadujemy się różnych informacji, zapewnia rozrywkę (muzyka). Wady: czasami mogą znaleźć się nieprawidłowe treści z wulgaryzmem, rzadko rozmowy na nieodpowiednie tematy.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Rozpoznawanie mowy - idea, zastosowanie",
+      "answer": "Konwersja mowa-tekst, wspomniane łańcuchy Markowa.",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Różnice między transmisją przewodową i bezprzewodową",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Funkcje protokołów transportowych, np. TCP",
+      "answer": "Trzeba pamiętać o retransmisji w przypadku utraty pakietów i powody utraty pakietów na poziomie protokołów transportowych.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Routing w sieci Internet - omówić",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Porównać komutację pakietów i kanałów pod kątem QoS",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kryptografia symetryczna i asymetryczna, porównać",
+      "answer": null,
+      "category": "Cyberbezpieczeństwo",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Porównać algorytm FFT i Karatsuby (budowa, złożoność obliczeniowa)",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Transmisja cyfrowa i analogowa - która lepsza i jakie różnice",
+      "answer": "Transmisja analogowa to zajmowanie całego pasma częstotliwości - wysyłany jest cały sygnał w takiej postaci jak jest. W cyfrowej liczba poziomów jest ograniczona - robimy modulacje, ale i tak jest tylko kilka stanów (2 lub więcej dla wielowartościowej modulacji) - więc cyfrowa dużo bardziej odporna na szumy.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Protokoły w telekomunikacji i co to jest ICMP",
+      "answer": "ICMP (Internet Control Message Protocol) jest protokołem wykorzystywanym w protokole internetowym TCP/IP do wymiany informacji między komputerami. ICMP jest często używany do wykonywania diagnostyki sieci, takich jak pingowanie, śledzenie ruchu sieciowego i wykrywanie błędów. Może być używany przez sieć do wysyłania i odbierania komunikatów informacyjnych.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Główne elementy toru transmisyjnego. Co to jest modulacja? Po co jest stosowana?",
+      "answer": "Na przykładzie telefonii: nadawca, sygnał od niego, filtrowanie, próbkowanie, kwantyzacja i dalej modulacja w celu wysłania zakodowanych bitów. Opisać AM, FM, PM, QAM (konstelacje). Potem demodulacja - przeczytanie bitów na podstawie chwilowej charakterystyki sygnału (np. amplitudy i fazy). Dodatkowo: kody Graya.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Sposoby adresowania w sieciach IP - co to IP, dlaczego przypisuje się IP, jakie są wersje i która jest lepsza i dlaczego; maska podsieci do czego",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Strategie ARQ i FEC. Co to jest, do czego stosowane, krótko opisać",
+      "answer": "ARQ (Automatic Repeat reQuest) - technika wykrywania i naprawiania błędów w przesyłanych danych. Technika powtarzalnego żądania, w której nadawca wysyła dane, a odbiorca potwierdza i odsyła potwierdzenie. Jeśli nadawca nie otrzyma potwierdzenia, wysyła dane ponownie. FEC (Forward Error Correction) - technika korekcji błędów, w której do danych dodawane są dodatkowe informacje, które pozwalają odbiorcy na odkrycie błędów i ich naprawę. Obie techniki stosowane w systemach bezprzewodowych.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Telnet vs SSH",
+      "answer": "Telnet - protokół umożliwiający użytkownikowi łączenie się i komunikowanie z innym komputerem za pośrednictwem sieci, interakcja zdalna za pomocą tekstu. SSH - bardziej zaawansowany protokół, zapewnia zabezpieczenia i szyfrowanie danych podczas ich przesyłania, pełna zdalna interakcja za pomocą grafiki. SSH zapewnia znacznie większy poziom zabezpieczeń niż Telnet, dzięki szyfrowaniu danych i autoryzacji użytkowników.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "TCP vs UDP",
+      "answer": "TCP (Transmission Control Protocol) - protokół kontroli przepływu, zapewnia wysoką wydajność, niezawodność i wiarygodność transmisji. Zapewnia kontrolę błędów i kontrolę przepływu, dane są wysyłane i odbierane w uporządkowany sposób. UDP (User Datagram Protocol) - protokół bez kontroli przepływu, nie sprawdza, czy dane są wysyłane i odbierane w kolejności. Jest szybszy niż TCP, ponieważ nie wymaga potwierdzenia dostarczenia danych. Wybór zależy od wymagań aplikacji: jeśli potrzeba wysokiej wydajności i niezawodności - TCP, jeśli szybkość jest ważniejsza - UDP.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Sposoby dystrybucji klucza",
+      "answer": null,
+      "category": "Cyberbezpieczeństwo",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Ewolucja dostępu do Internetu (GSM, GPRS, EDGE, UMTS, LTE, LTE-A)",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jakie są rodzaje dostępu do medium transmisyjnego. Przykłady i opisać",
+      "answer": "Deterministyczne i niedeterministyczne. Protokoły z losowym dostępem: ALOHA (najstarszy, lata 60./70., w sieciach radiowych), CSMA/CD (Carrier Sense Multiple Access / Collision Detection - w sieciach LAN połączonych skrętką), CSMA/CA (Collision Avoidance - w sieciach radiowych, mechanizm RTS/CTS). Protokoły z kontrolowanym dostępem: Reservation (węzeł zgłasza chęć w ramce rezerwacji), Polling (Master Node informuje po kolei węzły, że mogą transmitować), Token Passing (stacja może transmitować gdy dysponuje tokenem).",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Porównanie komutacji kanałów i pakietów",
+      "answer": "Komutacja kanałów (łączy, obwodów) - np. w sieciach PSTN. Polega na zestawianiu połączenia poprzez łączenie odpowiednich kanałów między węzłami pośredniczącymi. Najpierw trzeba zestawić połączenie, dopiero potem można przesyłać dane. Wrażliwe na awarie, ale łatwiej zapewnić jakość usług. Komutacja pakietów - podział danych na pakiety i przesyłanie ich przez sieć jako niezależne byty. Odporne na awarie w sieci, ale ciężko zapewnić jakość usług.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co to protokół?",
+      "answer": "W systemie procesów, które współpracują poprzez wymianę wiadomości, protokół jest zestawem reguł rządzących tą wymianą wiadomości. Wg OSI: mechanizm realizacji usługi w danej warstwie.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Weryfikacja i walidacja w teleinformatyce. Cele i metody",
+      "answer": "Umieć odróżnić weryfikację od walidacji, powiedzieć o testach jednostkowych i integracyjnych oraz o weryfikacji formalnej.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "PCM",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Systemy bezprzewodowego dostępu do internetu",
+      "answer": "WiFi, WiMAX, systemy satelitarne, bluetooth, sieci komórkowe. Parametry charakteryzujące: zasięg i przepływność.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Przewodowe systemy dostępu do Internetu",
+      "answer": "Kable symetryczne, koncentryczne i światłowody.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Pozatechniczne aspekty projektowania systemów telekomunikacyjnych",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Internet w przewodowych sieciach dostępowych",
+      "answer": "Opisać rodzinę systemów DSL, FTTH, internet od dostawców telewizji np. Vectra (koncentryk).",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Protokoły mailingowe - wymienić i opisać + różnica pomiędzy IMAP i POP3",
+      "answer": "IMAP, POP3, SMTP. Na gmail używany jest IMAP.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Różnice między IPv4 a IPv6 (w tym czy da się i ewentualnie jak tłumaczyć pakiety z IPv4 na IPv6)",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Warstwa transportowa w internecie rzeczy",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Automatyczna generacja adresów IPv6",
+      "answer": "Adres jest generowany na bazie prefiksu sieciowego i adresu MAC urządzenia. Nazywa się to SLAAC.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Aspekty (nie techniczne), które wpływają na projektowanie urządzeń i infrastruktury sieciowej",
+      "answer": "Regulacje prawne, aspekty 'zielone' (ochrona środowiska).",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Pozatechniczne aspekty projektowania sprzętu (albo sieci lub systemów) telekomunikacyjnego",
+      "answer": "Spełnianie norm ustalonych przez prawo, anteny nie powinny emitować za dużo mocy ze względu na zdrowie, ochrona danych osobowych, ochrona środowiska (np. nie można pociągnąć kabla przez puszczę), ekonomia, marketing. Dodatkowo: ergonomia.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Bezpieczeństwo w telekomunikacji",
+      "answer": "Można powiedzieć absolutnie wszystko, od kryptografii po bezpieczeństwo światłowodów.",
+      "category": "Cyberbezpieczeństwo",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kompresja stratna i jej znaczenie w telekomunikacji",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Rola stosowania kodowania nadmiarowego w telekomunikacji - wszystko o kodowaniu",
+      "answer": "Opowiedzieć o rodzajach kodowania, ich zastosowaniu i odległości Hamminga.",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Opisać TCP i UDP (same podstawy - że TCP ma potwierdzenia, a UDP nie... itp.)",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Po co stosujemy modulację wielowartościową",
+      "answer": "Daje nam to większą przepływność (nie prędkość!).",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody lokalizacji użytkownika w sieciach mobilnych",
+      "answer": "GPS, triangulacja, kanał rozsiewczy stacji bazowej, fingerprinting.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co to jest PCM",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wady i zalety UDP i odnieść się w kontekście IoT",
+      "answer": "Przy IoT UDP lepsze bo jest krótszy nagłówek i urządzenia zużyją mniej energii na transmisję danych.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "NGN",
+      "answer": "Podejście ewolucyjne, kryzys internetu. Chodzi o QoS i jedyne co go zapewnia skalowalnie to DiffServ. Wiedzieć trochę o kolejkowaniu, profilowaniu ruchu, przyjmowaniu połączeń, wspomnieć o WFQ, round robin.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wszystko o TCP (wraz z slow start, congestion avoidance, fast retransmit, fast recovery)",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Różnice między sieciami z komutacją pakietów a sieciami z komutacją kanałów",
+      "answer": "Komutacja kanałów - PSTN, trzeba nawiązać połączenie żeby była wymiana danych. Pakietów - IP, coś o kolejkach, coś o routerach.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody wielodostępu - wszystko co się wie, wady, zalety, porównanie, zastosowanie",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Komunikacja transatlantycka",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Warstwa transportowa w IP - opisać działanie, protokoły, po co się stosuje",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Przewodowy dostęp do internetu. Nie interesują światłowody tylko miedź",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kod Huffmana - korzyści ze stosowania",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Omów typy mediów transmisyjnych",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody skanowania w testach bezpieczeństwa",
+      "answer": null,
+      "category": "Cyberbezpieczeństwo",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Porównanie kryptografii symetrycznej i asymetrycznej",
+      "answer": null,
+      "category": "Cyberbezpieczeństwo",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Korzyści i zagrożenia Internetu Rzeczy (IoT)",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Dostęp do Internetu bezprzewodowy (Bluetooth, WiFi, WiMAX, GPRS, EDGE, UMTS, LTE, LTE-A) i przewodowy (Ethernet, ADSL, VDSL, xDSL, światłowody) - podać przepływności",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody routingu",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody oceny jakości oprogramowania",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wymienić modele świadczenia usług w chmurze",
+      "answer": "IaaS (Infrastructure as a Service), PaaS (Platform as a Service), AaaS/SaaS (Application/Software as a Service).",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wymienić sieci dostępowe bezprzewodowe",
+      "answer": "802.11 a/b/g/n/ac, Bluetooth, WiMax, GSM, UMTS, LTE, łączność satelitarna.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Porównać architekturę PSTN/ISDN i NGN",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Porównać realizację rozwiązania w oprogramowaniu i sprzęcie (np. na przykładzie routera)",
+      "answer": "Trzeba podać jakie są wady/zalety realizacji sprzętowej/software'owej, testowanie, które rozwiązanie pozwala na szybszą realizację.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody zwielokrotnienia w sieciach komórkowych",
+      "answer": "TDM, (O)FDM, CDM, i SDM (Space - podział na komórki w sieciach).",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Protokoły transportowe w sieci internet",
+      "answer": "TCP (flow control, congestion control, retransmisje, kolejność) i UDP opisać.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Transformata Fouriera i zastosowania",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Bezpieczeństwo sieci telekomunikacyjnych",
+      "answer": null,
+      "category": "Cyberbezpieczeństwo",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody ograniczania i sterowania przepływnością w TCP - szczegółowo o algorytmach i sposobach implementacji",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co to jest PCM?",
+      "answer": "PCM (Pulse Code Modulation) jest to metoda kodowania stratnego. Polega na próbkowaniu i kwantyzacji. Jego stratność wynika z kwantyzacji, podczas której rzeczywisty sygnał reprezentowany jest na skończonej liczbie bitów (dokładnie 8b na próbkę, 256 wartości kwantyzacji). Ma zastosowanie np. w telefonii cyfrowej.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Routing w sieciach IP",
+      "answer": "Routing to wyznaczanie tras w sieci, którymi następnie są przesyłane pakiety. Dzieli się na: routing statyczny (tablice routingu ustawiane ręcznie) i routing dynamiczny (za routing odpowiadają protokoły routingu: RIP, OSPF, BGP - routing międzydomenowy, DSDV, OLSR, AODV, DSR - routing ad-hoc). W OSPF: algorytm Dijkstry wyznaczania najkrótszej ścieżki, ma dużą złożoność obliczeniową i przy dużej liczbie routerów stanowi problem, przesyłanie informacji routingowej i flooding, dlatego BGP, hierarchiczny OSPF.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "TCP vs UDP w kontekście modelu OSI",
+      "answer": "TCP: połączeniowy, pilnuje porządku pakietów, pilnuje żeby się żaden nie zgubił, retransmisja, congestion window/avoidance, zestawione połączenie pozwala na transmisję danych w OBIE strony, kontroluje szybkość nadawania zależnie od stanu obciążenia sieci. UDP: nic z tego co wymienione w TCP.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Metody przetwarzania sygnału mowy",
+      "answer": "W ramach transmisji: próbkowanie, kwantyzacja, kodowanie + interpolacja/odtwarzanie. Rozpoznawanie mowy - przetwarzanie sygnału akustycznego na tekst, np. metodą ukrytych węzłów Markova. Rozpoznawanie mówcy. Synteza mowy - przetwarzanie tekstu na sygnał akustyczny.",
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Media transmisyjne przewodowe",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Multipleksacja",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Zjawiska propagacyjne w transmisji radiowej",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kompresja mowy",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jakie mogą być powody niezrealizowania usługi telekomunikacyjnej",
+      "answer": "Definicja usługi. Możliwe problemy: brak zasobów, uszkodzenia techniczne, brak odbiorcy, odbiorca nie chce odebrać, odbiorca nie ma warunków żeby odebrać. Mogą być takie z którymi nic nie zrobimy i takie którym można zaradzić. Przykład radzenia: proponujemy gorszą usługę (opis nx64 kbit). Wycofywanie (na czym polega, czy robimy w sieciach z komutacją łączy).",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Jakie zakłócenia występują w torach i mediach transmisyjnych",
+      "answer": "Wyróżnienie 3 mediów: światłowód, kabel z przewodnika i powietrze. Dyspersja w światłowodach (związana z długością fali/polaryzacją). Interferencja w ramach medium. Impedancja toru. Ograniczone pasmo.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Techniki pozwalające na zwiększanie przepływności w kanale radiowym",
+      "answer": "RAKE, MIMO, modulacje, OFDM.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Parametry opisujące modulacje cyfrowe",
+      "answer": "Wartościowość, szybkość modulacji, efektywność widmowa.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "QoS w Internecie",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Działanie telefonu komórkowego (co w nim jest fizycznie umieszczone, jakie są procedury, po kolei co się robi po włączeniu telefonu, jak przetwarzany jest głos)",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Co póki co nie działa w LTE",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kodowanie mowy",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Właściwości kanału radiowego",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Możliwości i zagrożenia w sieciach telekomunikacyjnych spowodowane przez COVID-19",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Routing w sieciach IP",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Porównanie zasady routingu link-state i distance vector (chodziło o zapętlenie)",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Wybór medium transmisji dla poszczególnych obszarów architektury sieci telekomunikacyjnej",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Zaproponować procedurę testowania systemu cyfrowego zaimplementowanego w sprzęcie. Co testujemy, jakie parametry?",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Adaptacyjne strumieniowanie wideo przez HTTP - przyczyny, cel, metody",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Transmisja światłowodowa z modulacją zewnętrzną i bezpośrednią",
+      "answer": null,
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Kompresja stratna i bezstratna - porównanie",
+      "answer": null,
+      "category": "Zagadnienia podstawowe",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Klasyfikacja dyspersji w światłowodach",
+      "answer": "Dyspersja modowa, dyspersja chromatyczna (materiałowa i falowodowa), dyspersja polaryzacyjna. Dyspersja polaryzacyjna jest trudna do skompensowania bo niedeterministyczna. Dyspersję chromatyczną lepiej kompensować cyfrowo niż optycznie, bo nie trzeba fizycznie się ruszać do światłowodów.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    },
+    {
+      "question": "Różnica pomiędzy IPv4 a IPv6",
+      "answer": "Przydzielanie adresów IPv6 z pomocą SLAAC.",
+      "category": "Sieci telekomunikacyjne",
+      "tags": [],
+      "source": "tele"
+    }
+  ]
+}
