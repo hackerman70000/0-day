@@ -8,7 +8,7 @@ import FilterPanel from '@/components/FilterPanel'
 import FilterChips from '@/components/FilterChips'
 import UndoToast from '@/components/UndoToast'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
-import type { Question, Instructor, Category, Tag, SessionState, HistoryEntry } from '@/types'
+import type { Question, Instructor, Category, Tag, HistoryEntry } from '@/types'
 
 interface Props {
   initialQuestions: Question[]

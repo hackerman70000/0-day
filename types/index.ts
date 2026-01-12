@@ -27,17 +27,6 @@ export interface Question {
   tags: Tag[]
 }
 
-export interface SessionState {
-  selectedInstructors: string[]
-  selectedCategories: string[]
-  selectedTags: string[]
-  selectedStack: Stack
-  currentIndex: number
-  itemOrder: string[]
-}
-
-export type Stack = 'all' | 'to-learn' | 'learned'
-
 export interface HistoryEntry {
   action: 'learned' | 'not-learned'
   itemId: string
