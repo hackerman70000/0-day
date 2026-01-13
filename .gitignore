@@ -33,3 +33,7 @@ wheels/
 
 # Prisma
 /app/generated/prisma
+
+# Data (keep only questions.json)
+data/*
+!data/questions.json

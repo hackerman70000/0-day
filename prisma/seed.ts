@@ -112,7 +112,7 @@ async function main() {
   }
   console.log(`Created ${instructors.length} instructors`)
 
-  const dataPath = path.join(__dirname, '..', 'data', 'tele_questions_with_ai.json')
+  const dataPath = path.join(__dirname, '..', 'data', 'questions.json')
   const data = JSON.parse(fs.readFileSync(dataPath, 'utf-8'))
   const questions = data.questions as Question[]
 
