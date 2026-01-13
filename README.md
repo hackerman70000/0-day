@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Docker
-- Node.js 18+]]
+- Node.js
 - make
 
 ## Run
