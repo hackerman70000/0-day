@@ -166,7 +166,7 @@ export default function MultiSelectDropdown({
       </div>
 
       {isOpen && (
-        <div className="absolute z-50 top-full left-0 right-0 mt-1 rounded-xl shadow-2xl overflow-hidden border border-[var(--separator)] bg-[var(--background)] dark:bg-[#1c1c1e]">
+        <div className="absolute z-50 top-full left-0 right-0 mt-1 rounded-xl shadow-2xl overflow-hidden border border-[var(--separator)] bg-[var(--background)] dark:bg-[#1c1c1e] max-h-[60vh]">
           <div className="p-2 border-b border-[var(--separator)]">
             <input
               ref={inputRef}

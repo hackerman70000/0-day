@@ -35,6 +35,8 @@ export interface HistoryEntry {
   previousItems: Question[]
 }
 
+export const MAX_HISTORY_LENGTH = 10
+
 export const SWIPE_CONFIG = {
   THRESHOLD: 80,
   EXIT_DISTANCE: 350,

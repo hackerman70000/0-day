@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, memo } from 'react'
 
 interface Props {
   value: string
@@ -8,7 +8,7 @@ interface Props {
   placeholder?: string
 }
 
-export default function SearchInput({ value, onChange, placeholder = 'Szukaj pytań...' }: Props) {
+function SearchInputComponent({ value, onChange, placeholder = 'Szukaj pytań...' }: Props) {
   const [isFocused, setIsFocused] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -69,3 +69,5 @@ export default function SearchInput({ value, onChange, placeholder = 'Szukaj pyt
     </div>
   )
 }
+
+export default memo(SearchInputComponent)

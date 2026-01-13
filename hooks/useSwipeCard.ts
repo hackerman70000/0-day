@@ -22,10 +22,10 @@ export function useSwipeCard(onSwipeLeft: () => void, onSwipeRight: () => void) 
   const handleDragEnd = useCallback((_: unknown, info: PanInfo) => {
     if (info.offset.x > SWIPE_CONFIG.THRESHOLD) {
       setExitX(SWIPE_CONFIG.EXIT_DISTANCE)
-      setTimeout(onSwipeRight, 100)
+      setTimeout(onSwipeRight, 200)
     } else if (info.offset.x < -SWIPE_CONFIG.THRESHOLD) {
       setExitX(-SWIPE_CONFIG.EXIT_DISTANCE)
-      setTimeout(onSwipeLeft, 100)
+      setTimeout(onSwipeLeft, 200)
     }
   }, [onSwipeLeft, onSwipeRight])
 

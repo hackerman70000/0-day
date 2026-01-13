@@ -1,5 +1,6 @@
 'use client'
 
+import { memo } from 'react'
 import { motion, MotionValue } from 'framer-motion'
 
 interface SwipeOverlayProps {
@@ -7,7 +8,7 @@ interface SwipeOverlayProps {
   rightOpacity: MotionValue<number>
 }
 
-export default function SwipeOverlay({ leftOpacity, rightOpacity }: SwipeOverlayProps) {
+function SwipeOverlayComponent({ leftOpacity, rightOpacity }: SwipeOverlayProps) {
   return (
     <>
       <motion.div
@@ -52,3 +53,5 @@ export default function SwipeOverlay({ leftOpacity, rightOpacity }: SwipeOverlay
     </>
   )
 }
+
+export default memo(SwipeOverlayComponent)

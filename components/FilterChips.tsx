@@ -1,5 +1,7 @@
 'use client'
 
+import { memo } from 'react'
+
 interface Option {
   id: string
   label: string
@@ -18,7 +20,7 @@ interface Props {
   onClearAll: () => void
 }
 
-export default function FilterChips({
+function FilterChipsComponent({
   instructorOptions,
   categoryOptions,
   tagOptions,
@@ -72,7 +74,7 @@ export default function FilterChips({
   )
 }
 
-function Chip({ label, onRemove, color }: { label: string; onRemove: () => void; color: 'blue' | 'green' | 'purple' }) {
+const Chip = memo(function Chip({ label, onRemove, color }: { label: string; onRemove: () => void; color: 'blue' | 'green' | 'purple' }) {
   const colors = {
     blue: 'bg-blue-500/15 text-blue-600 dark:text-blue-400',
     green: 'bg-green-500/15 text-green-600 dark:text-green-400',
@@ -93,4 +95,6 @@ function Chip({ label, onRemove, color }: { label: string; onRemove: () => void;
       </button>
     </span>
   )
-}
+})
+
+export default memo(FilterChipsComponent)

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, memo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -13,25 +13,41 @@ interface Props {
   onSwipeLeft: () => void
   onSwipeRight: () => void
   isLearned: boolean
+  isBookmarked?: boolean
+  onToggleBookmark?: () => void
   showHints?: boolean
 }
 
-const appleSpring = {
+const cardSpring = {
   type: 'spring' as const,
   stiffness: 300,
   damping: 30,
   mass: 0.8,
 }
 
-export default function QuestionCard({ item, onSwipeLeft, onSwipeRight, isLearned, showHints = true }: Props) {
+function QuestionCardComponent({ item, onSwipeLeft, onSwipeRight, isLearned, isBookmarked = false, onToggleBookmark, showHints = true }: Props) {
   const [flipped, setFlipped] = useState(false)
   const [copied, setCopied] = useState(false)
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current)
+      }
+    }
+  }, [])
 
   const copyQuestion = async (e: React.MouseEvent) => {
     e.stopPropagation()
-    await navigator.clipboard.writeText(item.question)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+    try {
+      await navigator.clipboard.writeText(item.question)
+      setCopied(true)
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // Clipboard API not available
+    }
   }
 
   const handleCardClick = () => {
@@ -80,28 +96,51 @@ export default function QuestionCard({ item, onSwipeLeft, onSwipeRight, isLearne
         dragElastic={0.4}
         onDragEnd={handleDragEnd}
         animate={{ x: exitX }}
-        transition={appleSpring}
+        transition={cardSpring}
       >
         <div
-          className="w-full h-full card-apple p-4 flex flex-col relative overflow-hidden"
+          className="w-full h-full card p-4 flex flex-col relative overflow-hidden"
           onClick={handleCardClick}
         >
           <div className="flex items-center justify-between mb-2">
-            <button
-              onClick={copyQuestion}
-              className="p-1.5 rounded-lg hover:bg-[var(--control-bg)] transition-colors"
-              aria-label="Kopiuj pytanie"
-            >
-              {copied ? (
-                <svg className="w-4 h-4 text-[var(--success)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              ) : (
-                <svg className="w-4 h-4 text-[var(--foreground-tertiary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
+            <div className="flex items-center gap-1">
+              <button
+                onClick={copyQuestion}
+                className="p-1.5 rounded-lg hover:bg-[var(--control-bg)] transition-colors"
+                aria-label="Kopiuj pytanie"
+              >
+                {copied ? (
+                  <svg className="w-4 h-4 text-[var(--success)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                ) : (
+                  <svg className="w-4 h-4 text-[var(--foreground-tertiary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                )}
+              </button>
+              {onToggleBookmark && (
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onToggleBookmark()
+                  }}
+                  className="p-1.5 rounded-lg hover:bg-[var(--control-bg)] transition-colors"
+                  aria-label={isBookmarked ? 'Usuń z zapisanych' : 'Zapisz'}
+                >
+                  <svg
+                    className={`w-4 h-4 ${isBookmarked ? 'text-[var(--warning)]' : 'text-[var(--foreground-tertiary)]'}`}
+                    fill={isBookmarked ? 'currentColor' : 'none'}
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                  </svg>
+                </button>
               )}
-            </button>
+            </div>
             {isLearned && (
               <span className="bg-[var(--success)] text-white text-caption font-medium px-2 py-0.5 rounded-full">
                 Nauczone
@@ -190,8 +229,9 @@ export default function QuestionCard({ item, onSwipeLeft, onSwipeRight, isLearne
                   onSwipeLeft()
                 }}
                 className="flex items-center gap-1.5 text-caption text-[var(--foreground-tertiary)] hover:text-[var(--danger)] transition-colors px-2 py-1"
+                aria-label="Nie umiem - strzałka w lewo"
               >
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
                 <span>Nie umiem</span>
@@ -203,9 +243,10 @@ export default function QuestionCard({ item, onSwipeLeft, onSwipeRight, isLearne
                   onSwipeRight()
                 }}
                 className="flex items-center gap-1.5 text-caption text-[var(--foreground-tertiary)] hover:text-[var(--success)] transition-colors px-2 py-1"
+                aria-label="Umiem - strzałka w prawo"
               >
                 <span>Umiem</span>
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
               </button>
@@ -216,3 +257,5 @@ export default function QuestionCard({ item, onSwipeLeft, onSwipeRight, isLearne
     </div>
   )
 }
+
+export default memo(QuestionCardComponent)

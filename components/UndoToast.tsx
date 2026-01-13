@@ -1,7 +1,7 @@
 'use client'
 
+import { memo, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useEffect } from 'react'
 
 interface Props {
   message: string
@@ -11,7 +11,7 @@ interface Props {
   duration?: number
 }
 
-export default function UndoToast({
+function UndoToastComponent({
   message,
   isVisible,
   onUndo,
@@ -49,7 +49,8 @@ export default function UndoToast({
             stiffness: 400,
             damping: 30,
           }}
-          className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50"
+          className="fixed left-1/2 -translate-x-1/2 z-50 safe-area-bottom"
+          style={{ bottom: 'max(2rem, calc(env(safe-area-inset-bottom, 0px) + 1rem))' }}
         >
           <div className="flex items-center gap-3 px-5 py-3 bg-[var(--background-secondary)] rounded-full shadow-lg border border-[var(--separator)]">
             <span className="text-subhead text-[var(--foreground)]">
@@ -67,3 +68,5 @@ export default function UndoToast({
     </AnimatePresence>
   )
 }
+
+export default memo(UndoToastComponent)

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, memo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import MultiSelectDropdown from './MultiSelectDropdown'
 
@@ -21,7 +21,7 @@ interface Props {
   onTagsChange: (ids: string[]) => void
 }
 
-export default function FilterPanel({
+function FilterPanelComponent({
   instructorOptions,
   categoryOptions,
   tagOptions,
@@ -106,3 +106,5 @@ export default function FilterPanel({
     </div>
   )
 }
+
+export default memo(FilterPanelComponent)

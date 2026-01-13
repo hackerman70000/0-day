@@ -1,5 +1,8 @@
 'use client'
 
+import { memo } from 'react'
+import SaveIndicator from '@/components/SaveIndicator'
+
 interface Props {
   current: number
   total: number
@@ -7,9 +10,11 @@ interface Props {
   totalQuestions: number
   onShuffle: () => void
   onReset: () => void
+  saveTrigger: number
+  onShowShortcuts: () => void
 }
 
-export default function ProgressHeader({ current, total, learned, totalQuestions, onShuffle, onReset }: Props) {
+function ProgressHeaderComponent({ current, total, learned, totalQuestions, onShuffle, onReset, saveTrigger, onShowShortcuts }: Props) {
   const progress = totalQuestions > 0 ? (learned / totalQuestions) * 100 : 0
 
   return (
@@ -17,6 +22,16 @@ export default function ProgressHeader({ current, total, learned, totalQuestions
       <div className="flex items-center justify-between">
         <h1 className="text-title-3 text-[var(--foreground)] font-semibold">0-day</h1>
         <div className="flex items-center gap-1">
+          <SaveIndicator trigger={saveTrigger} />
+          <button
+            onClick={onShowShortcuts}
+            className="p-1.5 rounded-md hover:bg-[var(--control-bg)] active:scale-95 transition-all"
+            aria-label="Skróty klawiszowe"
+          >
+            <svg className="w-4 h-4 text-[var(--foreground-tertiary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </button>
           <button
             onClick={onShuffle}
             className="p-1.5 rounded-md hover:bg-[var(--control-bg)] active:scale-95 transition-all"
@@ -39,22 +54,24 @@ export default function ProgressHeader({ current, total, learned, totalQuestions
       </div>
 
       <div className="flex items-center gap-3">
-        <div className="flex-1 h-2 bg-[var(--control-bg)] rounded-full overflow-hidden">
+        <div className="flex-1 h-3 bg-[var(--control-bg)] rounded-full overflow-hidden">
           <div
             className="h-full bg-[var(--success)] rounded-full transition-all duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
-        <span className="text-caption text-[var(--foreground-secondary)] tabular-nums min-w-[80px] text-right">
+        <span className="text-subhead text-[var(--foreground-secondary)] tabular-nums min-w-[90px] text-right">
           {learned}/{totalQuestions} ({Math.round(progress)}%)
         </span>
       </div>
 
       {total > 0 && current > 0 && (
-        <div className="text-center text-caption text-[var(--foreground-secondary)]">
+        <div className="text-center text-subhead text-[var(--foreground-secondary)]">
           Pytanie {current} z {total}
         </div>
       )}
     </div>
   )
 }
+
+export default memo(ProgressHeaderComponent)
