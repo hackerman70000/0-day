@@ -10,6 +10,7 @@ interface SessionState {
   selectedTags: string[]
   viewMode: ViewMode
   currentIndex: number
+  randomMode: boolean
 }
 
 const defaultSession: SessionState = {
@@ -18,12 +19,13 @@ const defaultSession: SessionState = {
   selectedTags: [],
   viewMode: 'to-learn',
   currentIndex: 0,
+  randomMode: true,
 }
 
 export function useFlashcardSession() {
   const [session, setSession] = useLocalStorage<SessionState>('0day-session-v4', defaultSession)
 
-  const { selectedInstructors, selectedCategories, selectedTags, viewMode, currentIndex } = session
+  const { selectedInstructors, selectedCategories, selectedTags, viewMode, currentIndex, randomMode } = session
 
   const updateSession = useCallback((updates: Partial<SessionState>) => {
     setSession((prev: SessionState) => ({ ...prev, ...updates }))
@@ -60,17 +62,23 @@ export function useFlashcardSession() {
     })
   }, [updateSession])
 
+  const setRandomMode = useCallback((enabled: boolean) => {
+    updateSession({ randomMode: enabled })
+  }, [updateSession])
+
   return {
     selectedInstructors,
     selectedCategories,
     selectedTags,
     viewMode,
     currentIndex,
+    randomMode,
     setSelectedInstructors,
     setSelectedCategories,
     setSelectedTags,
     setViewMode,
     setCurrentIndex,
+    setRandomMode,
     updateSession,
     clearFilters,
   }

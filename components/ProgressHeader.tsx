@@ -8,13 +8,14 @@ interface Props {
   total: number
   learned: number
   totalQuestions: number
-  onShuffle: () => void
   onReset: () => void
   saveTrigger: number
   onShowShortcuts: () => void
+  randomMode: boolean
+  onRandomModeClick: () => void
 }
 
-function ProgressHeaderComponent({ current, total, learned, totalQuestions, onShuffle, onReset, saveTrigger, onShowShortcuts }: Props) {
+function ProgressHeaderComponent({ current, total, learned, totalQuestions, onReset, saveTrigger, onShowShortcuts, randomMode, onRandomModeClick }: Props) {
   const progress = totalQuestions > 0 ? (learned / totalQuestions) * 100 : 0
 
   return (
@@ -33,11 +34,16 @@ function ProgressHeaderComponent({ current, total, learned, totalQuestions, onSh
             </svg>
           </button>
           <button
-            onClick={onShuffle}
-            className="p-1.5 rounded-md hover:bg-[var(--control-bg)] active:scale-95 transition-all"
-            aria-label="Losuj pytania"
+            onClick={onRandomModeClick}
+            className={`p-1.5 rounded-md active:scale-95 transition-all ${
+              randomMode
+                ? 'bg-[var(--accent)]/15 text-[var(--accent)]'
+                : 'hover:bg-[var(--control-bg)] text-[var(--foreground-tertiary)]'
+            }`}
+            aria-label={randomMode ? 'Wyłącz tryb losowy' : 'Włącz tryb losowy'}
+            title={randomMode ? 'Tryb losowy (kliknij aby wyłączyć)' : 'Włącz tryb losowy'}
           >
-            <svg className="w-4 h-4 text-[var(--foreground-tertiary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
           </button>

@@ -39,11 +39,13 @@ export default function FlashcardApp({ initialQuestions, instructors, categories
     selectedTags,
     viewMode,
     currentIndex,
+    randomMode,
     setSelectedInstructors,
     setSelectedCategories,
     setSelectedTags,
     setViewMode,
     setCurrentIndex,
+    setRandomMode,
     updateSession,
     clearFilters: clearSessionFilters,
   } = useFlashcardSession()
@@ -154,6 +156,7 @@ export default function FlashcardApp({ initialQuestions, instructors, categories
   }, [initialQuestions, learnedSet, bookmarkedSet, selectedInstructors, selectedCategories, selectedTags, searchQuery, onlyBookmarked, viewMode, reviews])
 
   const prevFiltersRef = useRef<string>('')
+  const prevRandomModeRef = useRef(randomMode)
 
   useEffect(() => {
     if (initialQuestions.length === 0) return
@@ -162,13 +165,23 @@ export default function FlashcardApp({ initialQuestions, instructors, categories
     const filtersChanged = prevFiltersRef.current !== filtersKey
     prevFiltersRef.current = filtersKey
 
-    setItems(filteredItems)
+    const randomModeJustEnabled = randomMode && !prevRandomModeRef.current
+    const randomModeJustDisabled = !randomMode && prevRandomModeRef.current
+    prevRandomModeRef.current = randomMode
 
-    if (filtersChanged) {
+    const shouldShuffle = randomMode && (filtersChanged || randomModeJustEnabled)
+
+    if (shouldShuffle) {
+      setItems(shuffleArray(filteredItems))
+    } else if (randomModeJustDisabled || filtersChanged) {
+      setItems(filteredItems)
+    }
+
+    if (filtersChanged || randomModeJustEnabled || randomModeJustDisabled) {
       setCurrentIndex(0)
       setKey(k => k + 1)
     }
-  }, [filteredItems, initialQuestions.length, selectedInstructors, selectedCategories, selectedTags, viewMode, searchQuery, onlyBookmarked, setCurrentIndex])
+  }, [filteredItems, randomMode, initialQuestions.length, selectedInstructors, selectedCategories, selectedTags, viewMode, searchQuery, onlyBookmarked, setCurrentIndex])
 
   const removeCurrentItemAndAdvance = useCallback(() => {
     setItems(prevItems => {
@@ -362,10 +375,11 @@ export default function FlashcardApp({ initialQuestions, instructors, categories
           total={items.length}
           learned={counts.learned}
           totalQuestions={counts.total}
-          onShuffle={shuffle}
           onReset={() => setShowConfirmReset(true)}
           saveTrigger={saveTrigger}
           onShowShortcuts={() => setShowShortcuts(true)}
+          randomMode={randomMode}
+          onRandomModeClick={() => setRandomMode(!randomMode)}
         />
 
         <SearchInput
